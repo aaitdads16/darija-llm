@@ -1,0 +1,47 @@
+{
+  "name": "darija-provisional-v0",
+  "status": "PROVISIONAL - pipeline validation only, NOT eval evidence",
+  "experiment": "EXP-20261219-02",
+  "seed": 42,
+  "built_from": {
+    "eval/items/seed_v0.jsonl": "c229c9e8dfc9a5f0470412b2a0b338025348a418b6fe7df97d96067238a5500c",
+    "docs/fertility-results/samples.jsonl": "59fe7b1bf4423c33db9bab5dface37264e823ec16d4a89033a3fb78938fd646e"
+  },
+  "files": {
+    "items.jsonl": {
+      "sha256": "916730e01b00bb29503d64fa598c5c2ed5cd207f517d533eee202a6c9e8a8ada",
+      "rows": 24,
+      "by_seed_task": {
+        "register_fidelity_arabizi": 5,
+        "arabizi_generation": 3,
+        "register_fidelity_fr_darija": 4,
+        "code_switch": 4,
+        "msa_fallback_probe": 4,
+        "regional": 4
+      },
+      "by_script": {
+        "arabizi": 12,
+        "mixed": 8,
+        "arabic": 4
+      }
+    },
+    "ppl_text.jsonl": {
+      "sha256": "ad88fef8d0d4daf2818e5aaee7f85438ffe58dbbb20c05203ea55fd337094f77",
+      "rows": 360,
+      "by_slice": {
+        "darija_arabic_web_NOT_HELDOUT": 60,
+        "code_switch_fr_web_NOT_HELDOUT": 60,
+        "msa_control_web": 60,
+        "fr_control_web": 60,
+        "arabizi_AI_AUTHORED": 60,
+        "code_switch_fr_AI_AUTHORED": 60
+      }
+    }
+  },
+  "caveats": [
+    "All generation prompts are AI-drafted and unreviewed (DRAFT-NEEDS-NATIVE-REVIEW).",
+    "Web PPL slices are human-written but drawn from likely training sources: not held out.",
+    "No human-written Arabizi text exists in the repo yet; Arabizi PPL is AI-authored.",
+    "Licences: FineWeb-2 / projenix Fineweb-Darija ODC-By 1.0 (+ Common Crawl terms); authored slices CC0 intent; seed items project-internal-draft. Upload only as a PRIVATE Kaggle Dataset."
+  ]
+}

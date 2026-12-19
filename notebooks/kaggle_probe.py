@@ -4,6 +4,12 @@
 # Kaggle: Accelerator = GPU T4 x2 (probe uses ONE T4; 2nd card is headroom),
 # Internet ON. Results -> /kaggle/working/probe_results/<model-slug>/
 # Re-running skips finished stages (resume-safe). See docs/probe-plan.md.
+#
+# CURRENT SETTING: PROVISIONAL PILOT (EXP-20261219-02) - Qwen/Qwen3.5-4B-Base only,
+# inputs = darija-provisional-v0 (AI-drafted unreviewed prompts + non-held-out PPL
+# texts). Purpose: validate the pipeline and measure real VRAM / throughput on a T4.
+# Outputs are tagged PROVISIONAL and are NOT eval evidence. For the real probe,
+# set PROVISIONAL=False and point the input paths at the frozen eval set.
 
 # %%
 # --- 0. Pinned stack (verified coherent set, Dec 2026; T4 = fp16, NO bf16/FA2) ---
@@ -31,11 +37,17 @@ CONFIG = {
     "MODEL_ID": "Qwen/Qwen3.5-4B-Base",
     "REVISION": None,                 # pin a commit hash here once chosen; logged either way
     "SEED": 42,
+    # PROVISIONAL pilot: True stamps every stage + summary and suffixes the output dir,
+    # so pilot numbers cannot be mixed into the real baseline table.
+    "PROVISIONAL": True,
+    "INPUT_SET": "darija-provisional-v0",   # MANIFEST.json sha256s go in the experiment log
     # Inputs (attach as a Kaggle Dataset; paths under /kaggle/input/<dataset>/...).
     # Either may be None/missing -> that stage is skipped with a logged warning,
     # EXCEPT generation, which falls back to built-in SMOKE prompts (not eval data).
-    "EVAL_ITEMS_JSONL": "/kaggle/input/darija-eval-v0/items.jsonl",   # Track A
-    "PPL_TEXT_JSONL": "/kaggle/input/darija-eval-v0/ppl_text.jsonl",  # Track A/C; {"id","slice","text"}
+    # Real probe: /kaggle/input/darija-eval-v0/{items,ppl_text}.jsonl (Track A/C, frozen).
+    # Pilot: built by src/build_provisional_inputs.py -> data/provisional-v0/.
+    "EVAL_ITEMS_JSONL": "/kaggle/input/darija-provisional-v0/items.jsonl",
+    "PPL_TEXT_JSONL": "/kaggle/input/darija-provisional-v0/ppl_text.jsonl",  # {"id","slice","text"}
     "OUTPUT_ROOT": "/kaggle/working/probe_results",
     "MAX_SEQ": 2048,                  # ppl chunk / prompt truncation
     "PPL_STRIDE": 1024,               # sliding-window stride for long ppl texts
@@ -62,7 +74,9 @@ import numpy as np
 import torch
 
 random.seed(CONFIG["SEED"]); np.random.seed(CONFIG["SEED"]); torch.manual_seed(CONFIG["SEED"])
-SLUG = re.sub(r"[^A-Za-z0-9_.-]+", "__", CONFIG["MODEL_ID"])
+SLUG = re.sub(r"[^A-Za-z0-9_.-]+", "__", CONFIG["MODEL_ID"]) + ("__PROVISIONAL" if CONFIG["PROVISIONAL"] else "")
+if CONFIG["PROVISIONAL"]:
+    print("=" * 72 + "\nPROVISIONAL PILOT: pipeline validation only. Results are NOT eval evidence.\n" + "=" * 72)
 OUT = Path(CONFIG["OUTPUT_ROOT"]) / SLUG
 OUT.mkdir(parents=True, exist_ok=True)
 CFG_HASH = hashlib.sha256(json.dumps({k: v for k, v in CONFIG.items()}, sort_keys=True, default=str).encode()).hexdigest()[:12]
@@ -87,7 +101,8 @@ def stage_done(name):
     return None
 
 def save_stage(name, payload):
-    payload = {"cfg_hash": CFG_HASH, "model_id": CONFIG["MODEL_ID"], **payload}
+    payload = {"cfg_hash": CFG_HASH, "model_id": CONFIG["MODEL_ID"], "provisional": CONFIG["PROVISIONAL"],
+               "input_set": CONFIG["INPUT_SET"], **payload}
     (OUT / f"{name}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
@@ -346,6 +361,11 @@ mcq_result = run_mcq()
 # %%
 # --- 6. Summary (one JSON to bring back to the repo) ---
 summary = {
+    "provisional": CONFIG["PROVISIONAL"], "input_set": CONFIG["INPUT_SET"],
+    "status_note": ("PROVISIONAL pilot - pipeline validation only, NOT eval evidence" if CONFIG["PROVISIONAL"]
+                    else "probe run on frozen inputs"),
+    "input_sha256": {k: (hashlib.sha256(Path(CONFIG[k]).read_bytes()).hexdigest() if CONFIG[k] and Path(CONFIG[k]).exists() else None)
+                     for k in ("EVAL_ITEMS_JSONL", "PPL_TEXT_JSONL")},
     "model_id": CONFIG["MODEL_ID"], "revision": MODEL_REVISION, "cfg_hash": CFG_HASH,
     "seed": CONFIG["SEED"], "load_in_4bit": CONFIG["LOAD_IN_4BIT"], "compute_dtype": "float16",
     "gpu": torch.cuda.get_device_name(0), "peak_vram_gib": torch.cuda.max_memory_allocated() / 2**30,
@@ -356,5 +376,5 @@ summary = {
     "generation_source": gen_result.get("source"), "mcq": mcq_result,
 }
 (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
-print(json.dumps({k: summary[k] for k in ("model_id", "gpu", "peak_vram_gib")}, indent=2))
+print(json.dumps({k: summary[k] for k in ("provisional", "model_id", "gpu", "peak_vram_gib", "input_sha256")}, indent=2))
 print("DONE ->", OUT / "summary.json")
