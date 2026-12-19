@@ -5,7 +5,7 @@
 ## Usable with care (permissive)
 | Dataset | Size | Script | Licence | URL |
 |---|---|---|---|---|
-| FineWeb-2 ary_Arab (+filtered fw-darija / projenix) | 6.1M docs raw; ~37–47K docs filtered | Arabic | ODC-By 1.0 | huggingface.co/datasets/HuggingFaceFW/fineweb-2 |
+| FineWeb-2 ary_Arab (+filtered fw-darija / projenix) | 2.37M docs / 844M words raw (train split, see docs/data-audit-v0.md); ~37–47K docs filtered | Arabic | ODC-By 1.0 | huggingface.co/datasets/HuggingFaceFW/fineweb-2 |
 | TerjamaBench (EVAL ONLY) | 850 | Arabic+Aribizi | MIT, gated | huggingface.co/datasets/atlasia/TerjamaBench |
 | FLORES+ ary (EVAL ONLY) | 3,001 sent | Arabic | CC BY-SA 4.0 | github.com/openlanguagedata/flores |
 | Belebele ary (EVAL ONLY) | 900 Q | Arabic | CC BY-SA 4.0 | huggingface.co/datasets/facebook/belebele |
