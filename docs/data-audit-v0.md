@@ -209,6 +209,44 @@ Gated evaluation sets outside this audit (FLORES+ ary, TerjamaBench, Jais
 evals) also need Aymane to accept their terms on his own account; see
 `docs/fertility-audit.md` §2 and `data/README.md`.
 
+Checked 19 Dec 2026. Status of each: **proposed, awaiting Aymane**. Until
+Aymane decides, every source below stays out of the train pool
+(`quarantine` / `excluded`), per `data/PROVENANCE.md` rule 2.
+
+**D1. DODa (Darija Open Dataset, text, ~150K entries / DODa-500K).**
+The Phase 0 "MIT vs CC BY-NC" conflict is resolved: the repo's current
+`LICENSE` file (github.com/darija-open-dataset/dataset) is *Creative Commons
+Attribution-NonCommercial 4.0*, and its README says commercial use needs
+permission from the authors. The project site also says CC BY-NC 4.0 (its
+link still points at MIT). Status: `non_commercial`.
+Proposed: exclude from training. Optionally ask the authors for written
+permission; if granted, record it as the licence decision. DODa-500K is also
+~90% synthetic (452K of 500K rows), so its training value is lower than the
+headline count. Using it would make any release research-only.
+
+**D2. Moroccan Wikipedia (`wikimedia/wikipedia` `ary`, and
+`atlasia/Moroccan-Darija-Wiki-Dataset`).** Text is CC BY-SA 4.0 (older
+revisions CC BY-SA 3.0 + GFDL). The atlasia copy's "CC BY 4.0" card cannot
+relax that; treat it as CC BY-SA.
+Proposed: allow in the train pool as `share_alike`, with attribution in the
+data card, and publish any processed/filtered Wikipedia text only under
+CC BY-SA. This is common practice for open LLMs; whether model weights are a
+share-alike "adaptation" is legally unsettled, which is the residual risk.
+Register is formal (`formal_darija_wiki`), so cap its share of the mix.
+
+**D3. PADIC (SourceForge, GPLv3).** Moroccan portion is a few thousand
+parallel sentences. GPL on a dataset is unusual; if a trained model counts as
+a derivative work, copyleft terms could attach to the weights.
+Proposed: keep out of the train pool. Allowed for internal, undistributed
+tooling (dialect-ID / MSA-leakage filter development, lexicon checks). Small
+size makes the loss negligible.
+
+**Gated sets (no licence call needed, Aymane must click "accept" on HF):**
+TerjamaBench (MIT, gated, eval-only), FLORES+ on HF (CC BY-SA 4.0, gated;
+card says "should not be used as training data"), Jais-2-8B-Chat
+(Apache-2.0, gated; card lists inappropriate uses). Accepting is a personal
+agreement by the account holder and cannot be automated.
+
 ## 5. Realistic clean-token budget for Phase 2/3
 
 Scope: native, Arabic-script Darija at document level, **before** quality,
