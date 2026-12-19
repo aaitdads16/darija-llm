@@ -2,17 +2,19 @@
 
 No phase claims completion without its gate evidence. Timelines are estimates, not promises; quality over speed (owner instruction, 19 Dec 2026).
 
-## Phase 0 — Research & design (current)
+## Phase 0 — Research & design (done 19 Dec 2026)
 Landscape, strategy, eval plan, licence table, scaffold. ChatGPT critique loop on design.
 **Gate:** docs reviewed; base-model shortlist + eval design approved by Aymane.
 
-## Phase 1 — Eval harness + baselines (no training)
-Build frozen stratified eval set (native-reviewed), fertility table, probe shortlist bases + frontier baselines on Darija tasks.
+## Phase 1 — Eval harness + baselines (no training) — IN PROGRESS 19 Dec 2026
+Done: eval v0 spec + 170 draft seed items (ALL need native review — not evidence yet), annotation protocol, tokenizer fertility audit (docs/fertility-audit.md), data audit v0 (docs/data-audit-v0.md), data program (docs/data-program.md), Kaggle probe notebook ready (notebooks/kaggle_probe.ipynb, ~6–9h for 9 bases).
+Remaining: native panel review → freeze eval; run probe on Kaggle; frontier baselines.
 **Gate:** baseline table published in repo; eval set frozen with contamination controls.
 
 ## Phase 2 — Data v1
 Licence-clean corpus assembly, native-grounded synthetic generation, MSA-leakage filtering, Arabizi/code-switch construction, provenance tags, dedup.
-**Gate:** data card with sizes/licences/provenance; native spot-check authenticity pass.
+Lawful collection only per docs/data-program.md §4 — no social scraping; Arabizi hunt + mixed-bucket sentence extraction are the priority native-yield tasks. Tier = 100M-token program (data-program.md §3 Tier B) unless owner directs otherwise.
+**Gate:** data card per data-program.md §8.3 (licence ledger, hashes, decontamination report); native spot-check authenticity ≥85% per synthetic stratum (§6.3).
 
 ## Phase 3 — LoRA SFT baselines + ablations
 Rank sweep, H1/H3/H5 experiments. Kaggle QLoRA.
@@ -24,9 +26,11 @@ H2/H4 experiments, replay mixture, retention checks.
 
 ## Phase 5 — Scale what worked
 Larger run (rented GPU if justified), DPO/preference tuning with native judges, model card, release decision (licence review first).
+Tier C (1B+) requires ablation evidence that volume, not quality/register, is the bottleneck (data-program.md §3, §8.2).
 **Gate:** full eval report vs frontier baselines; release only with honest limitations.
 
 ## Standing rules
 - Never train on eval sets. Never use NC data commercially. Never claim "fluent/perfect" — report metrics.
-- Kaggle account use only with Aymane's explicit go-ahead per run batch.
+- Kaggle: Aymane approved use via Google login for probes/training (19 Dec 2026); confirm per run batch.
+- Teacher terms: no training data/selection from OpenAI/Anthropic/Google outputs (Nov 2026 policies, verify); open Apache teachers only. ChatGPT/Claude critique loop stays provenance-separated from training data.
 - Every experiment logged in experiments/ with config, data version, compute, result, decision.
