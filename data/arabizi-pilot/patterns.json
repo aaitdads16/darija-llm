@@ -1,0 +1,526 @@
+{
+ "run_date": "2026-12-19",
+ "source": "data/raw/arabizi-v0/extracted.jsonl (hunt.py v0)",
+ "buckets": {
+  "arabic_matrix_code_switch": {
+   "n": 921,
+   "sentence_len_tokens": {
+    "mean": 26.03,
+    "median": 24,
+    "hist_1_2_3_4_5_6plus": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     921
+    ]
+   },
+   "latin_run_len": {
+    "mean": 3.4,
+    "median": 3.0,
+    "hist_1_2_3_4_5_6plus": [
+     332,
+     268,
+     441,
+     192,
+     100,
+     175
+    ]
+   },
+   "arabic_run_len": {
+    "mean": 8.6,
+    "median": 6,
+    "hist_1_2_3_4_5_6plus": [
+     241,
+     158,
+     182,
+     193,
+     157,
+     1180
+    ]
+   },
+   "latin_run_positions": {
+    "medial": 1190,
+    "initial": 87,
+    "final": 231
+   },
+   "fr_hits": 745,
+   "en_hits": 939,
+   "fr_share_of_fr_en": 0.442,
+   "digit_letter_share_of_latin_tokens": 0.0033,
+   "sources": {
+    "fineweb2_ary_Arab_sample": 72,
+    "projenix_fineweb_darija_sample": 371,
+    "wikipedia_ary_20231101": 467,
+    "fineweb2_arb_Arab_msa_control": 5,
+    "fineweb2_arb_Latn_train": 2,
+    "fineweb2_arb_Latn_removed_sample": 4
+   },
+   "pools": {
+    "candidate": 445,
+    "quarantine_share_alike": 467,
+    "control_only": 5,
+    "quarantine_measurement": 4
+   }
+  },
+  "arabizi_code_switch": {
+   "n": 2255,
+   "sentence_len_tokens": {
+    "mean": 31.79,
+    "median": 30,
+    "hist_1_2_3_4_5_6plus": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     2254
+    ]
+   },
+   "latin_run_len": {
+    "mean": 29.21,
+    "median": 28.0,
+    "hist_1_2_3_4_5_6plus": [
+     2,
+     2,
+     6,
+     1,
+     3,
+     2258
+    ]
+   },
+   "arabic_run_len": {
+    "mean": 3.72,
+    "median": 2.5,
+    "hist_1_2_3_4_5_6plus": [
+     6,
+     10,
+     2,
+     5,
+     3,
+     6
+    ]
+   },
+   "latin_run_positions": {
+    "final": 23,
+    "initial": 16,
+    "medial": 5
+   },
+   "fr_hits": 4424,
+   "en_hits": 2563,
+   "fr_share_of_fr_en": 0.633,
+   "digit_letter_share_of_latin_tokens": 0.1295,
+   "sources": {
+    "projenix_fineweb_darija_sample": 22,
+    "fineweb2_arb_Latn_train": 1778,
+    "fineweb2_arb_Latn_removed_sample": 455
+   },
+   "pools": {
+    "candidate": 1800,
+    "quarantine_measurement": 455
+   }
+  },
+  "arabizi_native": {
+   "n": 8435,
+   "sentence_len_tokens": {
+    "mean": 19.34,
+    "median": 15,
+    "hist_1_2_3_4_5_6plus": [
+     0,
+     0,
+     0,
+     153,
+     287,
+     7995
+    ]
+   },
+   "latin_run_len": {
+    "mean": 17.72,
+    "median": 14,
+    "hist_1_2_3_4_5_6plus": [
+     9,
+     10,
+     3,
+     253,
+     372,
+     7828
+    ]
+   },
+   "arabic_run_len": {
+    "mean": 3.62,
+    "median": 3,
+    "hist_1_2_3_4_5_6plus": [
+     15,
+     23,
+     16,
+     8,
+     6,
+     17
+    ]
+   },
+   "latin_run_positions": {
+    "final": 58,
+    "initial": 39,
+    "medial": 14
+   },
+   "fr_hits": 1179,
+   "en_hits": 1374,
+   "fr_share_of_fr_en": 0.462,
+   "digit_letter_share_of_latin_tokens": 0.1601,
+   "sources": {
+    "fineweb2_ary_Arab_sample": 5,
+    "projenix_fineweb_darija_sample": 81,
+    "fineweb2_arb_Latn_train": 4920,
+    "fineweb2_arb_Latn_removed_sample": 3429
+   },
+   "pools": {
+    "candidate": 5006,
+    "quarantine_measurement": 3429
+   }
+  },
+  "darija_arabic": {
+   "n": 67812,
+   "sentence_len_tokens": {
+    "mean": 20.5,
+    "median": 17.0,
+    "hist_1_2_3_4_5_6plus": [
+     0,
+     0,
+     0,
+     0,
+     1778,
+     66034
+    ]
+   },
+   "latin_run_len": {
+    "mean": 1.26,
+    "median": 1.0,
+    "hist_1_2_3_4_5_6plus": [
+     1125,
+     379,
+     2,
+     2,
+     0,
+     0
+    ]
+   },
+   "arabic_run_len": {
+    "mean": 19.89,
+    "median": 17.0,
+    "hist_1_2_3_4_5_6plus": [
+     96,
+     131,
+     343,
+     131,
+     1959,
+     66460
+    ]
+   },
+   "latin_run_positions": {
+    "medial": 1308,
+    "initial": 31,
+    "final": 169
+   },
+   "fr_hits": 25,
+   "en_hits": 44,
+   "fr_share_of_fr_en": 0.362,
+   "digit_letter_share_of_latin_tokens": 0.0139,
+   "sources": {
+    "fineweb2_ary_Arab_sample": 5820,
+    "projenix_fineweb_darija_sample": 50592,
+    "wikipedia_ary_20231101": 11292,
+    "fineweb2_arb_Arab_msa_control": 5,
+    "fineweb2_arb_Latn_train": 83,
+    "fineweb2_arb_Latn_removed_sample": 20
+   },
+   "pools": {
+    "candidate": 56495,
+    "quarantine_share_alike": 11292,
+    "control_only": 5,
+    "quarantine_measurement": 20
+   }
+  },
+  "fr_en_context": {
+   "n": 681,
+   "sentence_len_tokens": {
+    "mean": 14.38,
+    "median": 13,
+    "hist_1_2_3_4_5_6plus": [
+     0,
+     0,
+     0,
+     10,
+     22,
+     649
+    ]
+   },
+   "latin_run_len": {
+    "mean": 13.34,
+    "median": 12.0,
+    "hist_1_2_3_4_5_6plus": [
+     5,
+     2,
+     0,
+     15,
+     33,
+     639
+    ]
+   },
+   "arabic_run_len": {
+    "mean": 1.82,
+    "median": 2,
+    "hist_1_2_3_4_5_6plus": [
+     14,
+     44,
+     3,
+     0,
+     0,
+     0
+    ]
+   },
+   "latin_run_positions": {
+    "final": 20,
+    "initial": 48,
+    "medial": 3
+   },
+   "fr_hits": 1849,
+   "en_hits": 2055,
+   "fr_share_of_fr_en": 0.474,
+   "digit_letter_share_of_latin_tokens": 0.0011,
+   "sources": {
+    "fineweb2_ary_Arab_sample": 39,
+    "projenix_fineweb_darija_sample": 458,
+    "wikipedia_ary_20231101": 184
+   },
+   "pools": {
+    "candidate": 497,
+    "quarantine_share_alike": 184
+   }
+  },
+  "mixed_script_darija": {
+   "n": 1066,
+   "sentence_len_tokens": {
+    "mean": 26.46,
+    "median": 24.0,
+    "hist_1_2_3_4_5_6plus": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1066
+    ]
+   },
+   "latin_run_len": {
+    "mean": 3.35,
+    "median": 2,
+    "hist_1_2_3_4_5_6plus": [
+     802,
+     437,
+     384,
+     188,
+     77,
+     259
+    ]
+   },
+   "arabic_run_len": {
+    "mean": 7.87,
+    "median": 5,
+    "hist_1_2_3_4_5_6plus": [
+     292,
+     241,
+     333,
+     234,
+     194,
+     1229
+    ]
+   },
+   "latin_run_positions": {
+    "medial": 1457,
+    "final": 388,
+    "initial": 302
+   },
+   "fr_hits": 32,
+   "en_hits": 89,
+   "fr_share_of_fr_en": 0.264,
+   "digit_letter_share_of_latin_tokens": 0.1118,
+   "sources": {
+    "fineweb2_ary_Arab_sample": 67,
+    "projenix_fineweb_darija_sample": 247,
+    "wikipedia_ary_20231101": 385,
+    "fineweb2_arb_Arab_msa_control": 42,
+    "fineweb2_arb_Latn_train": 30,
+    "fineweb2_arb_Latn_removed_sample": 295
+   },
+   "pools": {
+    "candidate": 344,
+    "quarantine_share_alike": 385,
+    "control_only": 42,
+    "quarantine_measurement": 295
+   }
+  }
+ },
+ "arabizi_marker_top40": [
+  [
+   "ana",
+   4409
+  ],
+  [
+   "hada",
+   1021
+  ],
+  [
+   "rah",
+   1002
+  ],
+  [
+   "dyal",
+   837
+  ],
+  [
+   "ghir",
+   761
+  ],
+  [
+   "ghadi",
+   745
+  ],
+  [
+   "wach",
+   723
+  ],
+  [
+   "machi",
+   641
+  ],
+  [
+   "dial",
+   627
+  ],
+  [
+   "hadi",
+   538
+  ],
+  [
+   "daba",
+   528
+  ],
+  [
+   "hta",
+   527
+  ],
+  [
+   "hiya",
+   514
+  ],
+  [
+   "khti",
+   489
+  ],
+  [
+   "wakha",
+   377
+  ],
+  [
+   "bghit",
+   375
+  ],
+  [
+   "dyali",
+   361
+  ],
+  [
+   "dar",
+   335
+  ],
+  [
+   "dima",
+   318
+  ],
+  [
+   "hna",
+   316
+  ],
+  [
+   "haja",
+   313
+  ],
+  [
+   "hadchi",
+   309
+  ],
+  [
+   "nti",
+   308
+  ],
+  [
+   "fin",
+   294
+  ],
+  [
+   "nta",
+   284
+  ],
+  [
+   "radi",
+   265
+  ],
+  [
+   "dak",
+   247
+  ],
+  [
+   "kant",
+   244
+  ],
+  [
+   "safi",
+   240
+  ],
+  [
+   "b7al",
+   239
+  ],
+  [
+   "dik",
+   237
+  ],
+  [
+   "rani",
+   222
+  ],
+  [
+   "3lach",
+   221
+  ],
+  [
+   "kolchi",
+   220
+  ],
+  [
+   "walo",
+   218
+  ],
+  [
+   "bzaf",
+   216
+  ],
+  [
+   "brit",
+   213
+  ],
+  [
+   "mcha",
+   210
+  ],
+  [
+   "chwiya",
+   206
+  ],
+  [
+   "raha",
+   195
+  ]
+ ]
+}

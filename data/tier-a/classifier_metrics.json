@@ -1,0 +1,565 @@
+{
+ "model": "tfidf_word12_logreg_v0",
+ "label_source": "silver: audit v0 lexicon filter (src/data_audit/lexicon.py)",
+ "circularity_warning": "Held-out metrics measure agreement with the lexicon heuristic, NOT native-speaker judgement. Native precision unmeasured.",
+ "seed": 20261219,
+ "heldout_frac": 0.2,
+ "train_counts": {
+  "ary_audit:neg": 23474,
+  "ary_audit:pos": 467,
+  "arb_control:neg": 4006,
+  "projenix_sample:pos": 3336
+ },
+ "heldout_counts": {
+  "ary_audit:neg": 5777,
+  "ary_audit:pos": 116,
+  "arb_control:neg": 994,
+  "projenix_sample:pos": 867
+ },
+ "projenix_id_duplicates_dropped": 68,
+ "vocab_size": 100000,
+ "config": {
+  "ngram_range": [
+   1,
+   2
+  ],
+  "min_df": 3,
+  "max_features": 100000,
+  "sublinear_tf": true,
+  "C": 4.0,
+  "class_weight": "balanced",
+  "preprocessor": "lexicon folding (diacritics strip, letter fold)"
+ },
+ "heldout_overall": {
+  "roc_auc": 0.9997,
+  "pr_auc": 0.9979,
+  "at_0.5": {
+   "threshold": 0.5,
+   "precision": 0.9808,
+   "recall": 0.9868,
+   "f1": 0.9838,
+   "tp": 970,
+   "fp": 19,
+   "fn": 13,
+   "tn": 6752
+  },
+  "at_chosen": {
+   "threshold": 0.65,
+   "precision": 0.9876,
+   "recall": 0.9705,
+   "f1": 0.979,
+   "tp": 954,
+   "fp": 12,
+   "fn": 29,
+   "tn": 6759
+  }
+ },
+ "threshold_rule": "lowest threshold with precision >= 0.9 on ary_audit silver held-out (representative ~2% prevalence; pooled precision is inflated by projenix positives)",
+ "chosen_threshold": 0.65,
+ "threshold_sweep_pooled": [
+  {
+   "threshold": 0.05,
+   "precision": 0.7087,
+   "recall": 1.0,
+   "f1": 0.8295,
+   "tp": 983,
+   "fp": 404,
+   "fn": 0,
+   "tn": 6367
+  },
+  {
+   "threshold": 0.1,
+   "precision": 0.8653,
+   "recall": 1.0,
+   "f1": 0.9278,
+   "tp": 983,
+   "fp": 153,
+   "fn": 0,
+   "tn": 6618
+  },
+  {
+   "threshold": 0.15,
+   "precision": 0.9052,
+   "recall": 1.0,
+   "f1": 0.9502,
+   "tp": 983,
+   "fp": 103,
+   "fn": 0,
+   "tn": 6668
+  },
+  {
+   "threshold": 0.2,
+   "precision": 0.9415,
+   "recall": 0.999,
+   "f1": 0.9694,
+   "tp": 982,
+   "fp": 61,
+   "fn": 1,
+   "tn": 6710
+  },
+  {
+   "threshold": 0.25,
+   "precision": 0.9561,
+   "recall": 0.998,
+   "f1": 0.9766,
+   "tp": 981,
+   "fp": 45,
+   "fn": 2,
+   "tn": 6726
+  },
+  {
+   "threshold": 0.3,
+   "precision": 0.9626,
+   "recall": 0.9959,
+   "f1": 0.979,
+   "tp": 979,
+   "fp": 38,
+   "fn": 4,
+   "tn": 6733
+  },
+  {
+   "threshold": 0.35,
+   "precision": 0.9722,
+   "recall": 0.9959,
+   "f1": 0.9839,
+   "tp": 979,
+   "fp": 28,
+   "fn": 4,
+   "tn": 6743
+  },
+  {
+   "threshold": 0.4,
+   "precision": 0.975,
+   "recall": 0.9939,
+   "f1": 0.9844,
+   "tp": 977,
+   "fp": 25,
+   "fn": 6,
+   "tn": 6746
+  },
+  {
+   "threshold": 0.45,
+   "precision": 0.9759,
+   "recall": 0.9898,
+   "f1": 0.9828,
+   "tp": 973,
+   "fp": 24,
+   "fn": 10,
+   "tn": 6747
+  },
+  {
+   "threshold": 0.5,
+   "precision": 0.9808,
+   "recall": 0.9868,
+   "f1": 0.9838,
+   "tp": 970,
+   "fp": 19,
+   "fn": 13,
+   "tn": 6752
+  },
+  {
+   "threshold": 0.55,
+   "precision": 0.9817,
+   "recall": 0.9807,
+   "f1": 0.9812,
+   "tp": 964,
+   "fp": 18,
+   "fn": 19,
+   "tn": 6753
+  },
+  {
+   "threshold": 0.6,
+   "precision": 0.9846,
+   "recall": 0.9746,
+   "f1": 0.9796,
+   "tp": 958,
+   "fp": 15,
+   "fn": 25,
+   "tn": 6756
+  },
+  {
+   "threshold": 0.65,
+   "precision": 0.9876,
+   "recall": 0.9705,
+   "f1": 0.979,
+   "tp": 954,
+   "fp": 12,
+   "fn": 29,
+   "tn": 6759
+  },
+  {
+   "threshold": 0.7,
+   "precision": 0.9906,
+   "recall": 0.9613,
+   "f1": 0.9757,
+   "tp": 945,
+   "fp": 9,
+   "fn": 38,
+   "tn": 6762
+  },
+  {
+   "threshold": 0.75,
+   "precision": 0.9936,
+   "recall": 0.9491,
+   "f1": 0.9709,
+   "tp": 933,
+   "fp": 6,
+   "fn": 50,
+   "tn": 6765
+  },
+  {
+   "threshold": 0.8,
+   "precision": 0.9946,
+   "recall": 0.9369,
+   "f1": 0.9649,
+   "tp": 921,
+   "fp": 5,
+   "fn": 62,
+   "tn": 6766
+  },
+  {
+   "threshold": 0.85,
+   "precision": 0.9955,
+   "recall": 0.9095,
+   "f1": 0.9506,
+   "tp": 894,
+   "fp": 4,
+   "fn": 89,
+   "tn": 6767
+  },
+  {
+   "threshold": 0.9,
+   "precision": 0.9965,
+   "recall": 0.8698,
+   "f1": 0.9288,
+   "tp": 855,
+   "fp": 3,
+   "fn": 128,
+   "tn": 6768
+  },
+  {
+   "threshold": 0.95,
+   "precision": 0.9962,
+   "recall": 0.8047,
+   "f1": 0.8903,
+   "tp": 791,
+   "fp": 3,
+   "fn": 192,
+   "tn": 6768
+  }
+ ],
+ "threshold_sweep_ary_audit": [
+  {
+   "threshold": 0.05,
+   "precision": 0.2348,
+   "recall": 1.0,
+   "f1": 0.3803,
+   "tp": 116,
+   "fp": 378,
+   "fn": 0,
+   "tn": 5399
+  },
+  {
+   "threshold": 0.1,
+   "precision": 0.4361,
+   "recall": 1.0,
+   "f1": 0.6073,
+   "tp": 116,
+   "fp": 150,
+   "fn": 0,
+   "tn": 5627
+  },
+  {
+   "threshold": 0.15,
+   "precision": 0.5321,
+   "recall": 1.0,
+   "f1": 0.6946,
+   "tp": 116,
+   "fp": 102,
+   "fn": 0,
+   "tn": 5675
+  },
+  {
+   "threshold": 0.2,
+   "precision": 0.6554,
+   "recall": 1.0,
+   "f1": 0.7918,
+   "tp": 116,
+   "fp": 61,
+   "fn": 0,
+   "tn": 5716
+  },
+  {
+   "threshold": 0.25,
+   "precision": 0.7188,
+   "recall": 0.9914,
+   "f1": 0.8333,
+   "tp": 115,
+   "fp": 45,
+   "fn": 1,
+   "tn": 5732
+  },
+  {
+   "threshold": 0.3,
+   "precision": 0.7516,
+   "recall": 0.9914,
+   "f1": 0.855,
+   "tp": 115,
+   "fp": 38,
+   "fn": 1,
+   "tn": 5739
+  },
+  {
+   "threshold": 0.35,
+   "precision": 0.8042,
+   "recall": 0.9914,
+   "f1": 0.888,
+   "tp": 115,
+   "fp": 28,
+   "fn": 1,
+   "tn": 5749
+  },
+  {
+   "threshold": 0.4,
+   "precision": 0.8188,
+   "recall": 0.9741,
+   "f1": 0.8898,
+   "tp": 113,
+   "fp": 25,
+   "fn": 3,
+   "tn": 5752
+  },
+  {
+   "threshold": 0.45,
+   "precision": 0.8235,
+   "recall": 0.9655,
+   "f1": 0.8889,
+   "tp": 112,
+   "fp": 24,
+   "fn": 4,
+   "tn": 5753
+  },
+  {
+   "threshold": 0.5,
+   "precision": 0.8538,
+   "recall": 0.9569,
+   "f1": 0.9024,
+   "tp": 111,
+   "fp": 19,
+   "fn": 5,
+   "tn": 5758
+  },
+  {
+   "threshold": 0.55,
+   "precision": 0.8583,
+   "recall": 0.9397,
+   "f1": 0.8971,
+   "tp": 109,
+   "fp": 18,
+   "fn": 7,
+   "tn": 5759
+  },
+  {
+   "threshold": 0.6,
+   "precision": 0.879,
+   "recall": 0.9397,
+   "f1": 0.9083,
+   "tp": 109,
+   "fp": 15,
+   "fn": 7,
+   "tn": 5762
+  },
+  {
+   "threshold": 0.65,
+   "precision": 0.9008,
+   "recall": 0.9397,
+   "f1": 0.9198,
+   "tp": 109,
+   "fp": 12,
+   "fn": 7,
+   "tn": 5765
+  },
+  {
+   "threshold": 0.7,
+   "precision": 0.9224,
+   "recall": 0.9224,
+   "f1": 0.9224,
+   "tp": 107,
+   "fp": 9,
+   "fn": 9,
+   "tn": 5768
+  },
+  {
+   "threshold": 0.75,
+   "precision": 0.9469,
+   "recall": 0.9224,
+   "f1": 0.9345,
+   "tp": 107,
+   "fp": 6,
+   "fn": 9,
+   "tn": 5771
+  },
+  {
+   "threshold": 0.8,
+   "precision": 0.955,
+   "recall": 0.9138,
+   "f1": 0.9339,
+   "tp": 106,
+   "fp": 5,
+   "fn": 10,
+   "tn": 5772
+  },
+  {
+   "threshold": 0.85,
+   "precision": 0.9623,
+   "recall": 0.8793,
+   "f1": 0.9189,
+   "tp": 102,
+   "fp": 4,
+   "fn": 14,
+   "tn": 5773
+  },
+  {
+   "threshold": 0.9,
+   "precision": 0.9691,
+   "recall": 0.8103,
+   "f1": 0.8826,
+   "tp": 94,
+   "fp": 3,
+   "fn": 22,
+   "tn": 5774
+  },
+  {
+   "threshold": 0.95,
+   "precision": 0.9655,
+   "recall": 0.7241,
+   "f1": 0.8276,
+   "tp": 84,
+   "fp": 3,
+   "fn": 32,
+   "tn": 5774
+  }
+ ],
+ "heldout_per_source": {
+  "arb_control": {
+   "n": 994,
+   "n_pos": 0,
+   "at_chosen": {
+    "threshold": 0.65,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 994
+   }
+  },
+  "ary_audit": {
+   "n": 5893,
+   "n_pos": 116,
+   "at_chosen": {
+    "threshold": 0.65,
+    "precision": 0.9008,
+    "recall": 0.9397,
+    "f1": 0.9198,
+    "tp": 109,
+    "fp": 12,
+    "fn": 7,
+    "tn": 5765
+   },
+   "roc_auc": 0.9995
+  },
+  "projenix_sample": {
+   "n": 867,
+   "n_pos": 867,
+   "at_chosen": {
+    "threshold": 0.65,
+    "precision": 1.0,
+    "recall": 0.9746,
+    "f1": 0.9871,
+    "tp": 845,
+    "fp": 0,
+    "fn": 22,
+    "tn": 0
+   }
+  }
+ },
+ "external_wikipedia_recall": {
+  "note": "CC BY-SA, decision D2 pending; recall check only, not trained on",
+  "n_articles": 8087,
+  "frac_ge_chosen_threshold": 0.8953,
+  "frac_ge_chosen_threshold_articles_ge200w": 0.9886,
+  "n_articles_ge200w": 1136
+ },
+ "mixed_slice": {
+  "n": 166,
+  "frac_ge_chosen_threshold": 0.3795,
+  "mean_p": 0.538
+ },
+ "top_positive_features": [
+  "ديال",
+  "باش",
+  "هاد",
+  "اللي",
+  "غادي",
+  "لي",
+  "كيفاش",
+  "واش",
+  "بزاف",
+  "ديالو",
+  "كود",
+  "ماشي",
+  "شي",
+  "راه",
+  "ليه",
+  "ليا",
+  "بحال",
+  "انا",
+  "علاش",
+  "حنا",
+  "مزيان",
+  "ديالها",
+  "ملي",
+  "حيت",
+  "شويه",
+  "واحد",
+  "دابا",
+  "عندو",
+  "ليها",
+  "ما"
+ ],
+ "top_negative_features": [
+  "التي",
+  "الذي",
+  "ان",
+  "الي",
+  "هذه",
+  "هذا",
+  "خلال",
+  "حيث",
+  "لم",
+  "عن",
+  "ذلك",
+  "في",
+  "كما",
+  "والتي",
+  "عبر",
+  "وذلك",
+  "بين",
+  "منذ",
+  "قد",
+  "الذين",
+  "محمد",
+  "دون",
+  "له",
+  "من",
+  "ضمن",
+  "امام",
+  "والذي",
+  "ولم",
+  "احمد",
+  "الي ان"
+ ],
+ "fit_seconds": 177.2
+}

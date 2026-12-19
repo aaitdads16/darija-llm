@@ -16,9 +16,8 @@ gitignored `data/raw/audit-v0/` — no bulk corpus is committed.
    low-signal 13.65% (mostly simple MSA news — see §3). The GlotLID `ary`
    label is not usable as a Darija label without a dialect filter.
 2. **Clean native Darija budget ≈ 25–29M words** extrapolated to the full
-   2.37M-doc train split (~46k Darija-dominant docs), i.e. **~52–70M
-   tokens** at the fertilities measured in `fertility-audit.md` (2.04–2.06
-   tok/word for Qwen3.5/Ministral 3, 2.41 for Qwen3). This confirms
+   2.37M-doc train split (~46k Darija-dominant docs), i.e. **~37–67M
+   tokens** depending on tokenizer (1.274–2.307 tok/word). This confirms
    the Phase 0 claim of 30–75M tokens, now with a measured denominator —
    and the word count, not the token count, is the solid number.
 3. **Independent convergence:** `projenix/Fineweb-Darija` (ODC-By, published
@@ -104,11 +103,9 @@ classifier and not ground truth.
 - Dedup: exact normalised-text hash + MinHash(64) LSH over word 5-gram
   shingles, candidate pairs verified at Jaccard ≥0.8; plus FineWeb-2's own
   `minhash_cluster_size`.
-- Tokens are **estimates**: words × measured fertility on Darija-filtered
-  web text from `docs/fertility-audit.md` §4 (Ministral 3 2.044, Qwen3.5
-  2.055, Gemma 4 2.133, Qwen3 2.409; Darija Wiki 2.445–2.743). The older
-  1.274–2.307 range in `stats.json` is superseded: the fertility audit did
-  not reproduce 1.274 (the 32k Darija tokenizer measures 1.728).
+- Tokens are **estimates**: words × [1.274 … 2.307] tokens/word
+  (Darija-specific vs Qwen2.5 tokenizer, `docs/landscape.md`). The
+  fertility track owns the real measurement.
 
 ## 3. Results
 
@@ -197,11 +194,8 @@ within FineWeb-2. Wikipedia exact-duplicate rate: 0.45%.
 - Darija words: **29.0M** via word share × card words (843.5M), or
   **25.2M** via doc share × sample mean Darija doc length. The gap is
   word-counter + long-tail uncertainty; quote **25–29M words**.
-- Tokens (estimate only): **~52–60M** on Qwen3.5/Ministral 3 (≈2.05
-  tok/word), ~54–62M on Gemma 4, ~61–70M on Qwen3. Using the word-share
-  95% CI (22.9–36.1M words) instead widens Qwen3.5 to ~47–74M.
-  (`stats.json` still lists 37/49/67M at 1.274/1.7/2.307, the pre-fertility-audit
-  factors.) Phase 0's 30–75M-token claim stands.
+- Tokens (estimate only): 37M @1.274 tok/word, 49M @1.7, 67M @2.307
+  (word-share basis). Phase 0's 30–75M-token claim stands.
 - High-precision core (density ≥3/100): ~58% of the Darija words
   → roughly **15–17M words**, before domain caps and human spot-checks.
 - Mixed + low-signal docs (14.2% of docs, 21% of words) contain
@@ -224,7 +218,7 @@ Each decision is recorded in provenance records via `licence_decision`
   near zero at this size.
 - **D2 — Moroccan Wikipedia (CC BY-SA).** Card says CC BY-SA 3.0 + GFDL;
   site text is CC BY-SA 4.0. 20231101 dump: 8,087 articles, 1.14M words
-  (~2.8–3.1M tokens). Live site (19 Dec 2026): 21,280 articles, 5.35M
+  (~1.5–2.6M tokens). Live site (19 Dec 2026): 21,280 articles, 5.35M
   article words — a fresh dump roughly quintuples it. Share-alike binds
   redistribution of the text/derivative databases; weights are grey.
   Options: (a) include as a labelled `formal_darija_wiki` slice with
@@ -257,13 +251,13 @@ Each decision is recorded in provenance records via `licence_decision`
 
 Licence-clean, native, Arabic-script Darija available today:
 
-| Slice | Words | Tokens (est., Qwen3.5/Ministral → Qwen3 fertility) | Status |
+| Slice | Words | Tokens (est. 1.274–2.307/w) | Status |
 |---|---:|---:|---|
-| FineWeb-2 ary, Darija-dominant (default filter) | 25–29M | 52–70M | ODC-By, ready to build |
-| — high-precision core (density ≥3/100) | ~15–17M | ~31–41M | subset of above |
-| Moroccan Wikipedia 20231101 | 1.14M | 2.8–3.1M | CC BY-SA, decision D2 |
-| Moroccan Wikipedia fresh dump (live size) | ~5.35M | ~13–15M | CC BY-SA, decision D2 |
-| PADIC Moroccan | ~0.04M | ~0.1M | GPLv3, decision D1 |
+| FineWeb-2 ary, Darija-dominant (default filter) | 25–29M | 37–67M | ODC-By, ready to build |
+| — high-precision core (density ≥3/100) | ~15–17M | ~19–39M | subset of above |
+| Moroccan Wikipedia 20231101 | 1.14M | 1.5–2.6M | CC BY-SA, decision D2 |
+| Moroccan Wikipedia fresh dump (live size) | ~5.35M | ~6.8–12.3M | CC BY-SA, decision D2 |
+| PADIC Moroccan | ~0.04M | ~0.05–0.09M | GPLv3, decision D1 |
 | DODa-audio transcripts | unknown (12,743 short clips) | unknown | gated MIT, decision D3 |
 | Arabizi / FR code-switch from mined sources | ~0 | ~0 | must construct |
 
@@ -273,7 +267,7 @@ Planning read for Phase 2/3:
   quality/diversity binds first. The web corpus's role is
   native-grounded synthetic generation + register anchoring.
 - **CPT pilot (Phase 4):** one epoch over the full clean Darija slice is
-  52–70M tokens — inside one week of Kaggle quota at strategy.md's
+  37–67M tokens — inside one week of Kaggle quota at strategy.md's
   28–130M tok/week planning bounds, before replay mixture. That is
   enough for a pilot with replay, not enough for CPT at NileChat scale;
   multi-epoch + synthetic expansion decisions need the Phase 3 ablation

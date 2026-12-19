@@ -2,15 +2,19 @@
 
 ⚠️ = non-commercial / research-only / gated / unclear. Verify again before any use; licences change.
 
-## Usable with care (permissive)
-| Dataset | Size | Script | Licence | URL |
-|---|---|---|---|---|
-| FineWeb-2 ary_Arab (+filtered fw-darija / projenix) | 2.37M docs / 844M words raw (train split, see docs/data-audit-v0.md); ~37–47K docs filtered | Arabic | ODC-By 1.0 | huggingface.co/datasets/HuggingFaceFW/fineweb-2 |
-| TerjamaBench (EVAL ONLY) | 850 | Arabic+Aribizi | MIT, gated | huggingface.co/datasets/atlasia/TerjamaBench |
-| FLORES+ ary (EVAL ONLY) | 3,001 sent | Arabic | CC BY-SA 4.0 | github.com/openlanguagedata/flores |
-| Belebele ary (EVAL ONLY) | 900 Q | Arabic | CC BY-SA 4.0 | huggingface.co/datasets/facebook/belebele |
-| PADIC | 6,400 sent/dialect | Arabic | GPLv3 (copyleft) | sourceforge.net/projects/padic |
-| DODa-audio | 12,743 clips, 9h46 | Arabic+Latin | MIT stated, gated (verify) | huggingface.co/datasets/atlasia/DODa-audio-dataset |
+Licence decisions D1–D5 (PADIC, Wikipedia, DODa, fw-darija, projenix) were
+accepted by the owner on 19 Dec 2026 — see `../docs/decisions.md`. Statuses
+below reflect those decisions; audit evidence in `../docs/data-audit-v0.md` §4.
+
+## Usable with care (permissive / decided)
+| Dataset | Size | Script | Licence | Status (19 Dec 2026) | URL |
+|---|---|---|---|---|---|
+| FineWeb-2 ary_Arab | train 2,365,405 docs / 843.5M words raw (audit-corrected; not 6.1M/1.74B); ~46k Darija-dominant docs / 25–29M words after our filter | Arabic | ODC-By 1.0 | **Train pool source** — reproduce selection ourselves at pinned revision, own filter + native spot-check (D5) | huggingface.co/datasets/HuggingFaceFW/fineweb-2 |
+| Moroccan Wikipedia (Wikimedia dump direct) | 20231101: 8,087 articles / 1.14M words; live 21,280 articles / 5.35M words at audit | Arabic | CC BY-SA 3.0 + GFDL (card); CC BY-SA 4.0 (site text) | **Include as labelled `formal_darija_wiki` slice**, attribution + share-alike tracked per-slice on data card (D2). Do NOT use atlasia repack (gated, claims CC BY 4.0 — inconsistent) | huggingface.co/datasets/wikimedia/wikipedia |
+| TerjamaBench (EVAL ONLY) | 850 | Arabic+Aribizi | MIT, gated | Eval only, never train | huggingface.co/datasets/atlasia/TerjamaBench |
+| FLORES+ ary (EVAL ONLY) | 3,001 sent | Arabic | CC BY-SA 4.0 | Eval only, never train | github.com/openlanguagedata/flores |
+| Belebele ary (EVAL ONLY) | 900 Q | Arabic | CC BY-SA 4.0 | Eval only, never train | huggingface.co/datasets/facebook/belebele |
+| PADIC | 6,400 sent/dialect | Arabic | GPLv3 (copyleft) | **Eval/dev only** until a legal view exists; never train, never redistribute as training corpus (D1) | sourceforge.net/projects/padic |
 
 ## ⚠️ Restricted / unclear — do not use commercially without resolving
 | Dataset | Why flagged |
@@ -19,7 +23,11 @@
 | Darija-SFT-Mixture 458K | card warns subsets non-commercial; "research artifact" |
 | Lyte Moroccan-Darija-Instruct-573K | gated, provenance/licence unverified |
 | MADAR | internal research/eval only, no redistribution/modification; commercial via CMU |
-| DODa v2 (~100K) | paper says MIT, site says CC BY-NC 4.0 — conflict |
+| DODa text / v2 (~100K) | paper says MIT, site says CC BY-NC 4.0 — conflict. **Decision D3: treat as NC until clarified in writing; do not train.** Clarification email drafted in `../docs/decisions.md`, not sent |
+| DODa-audio (12,743 clips, 9h46, Arabic+Latin) | MIT stated on card but gated — **quarantine, metadata only** until access granted and terms re-verified on grant (D3) |
+| sawalni-ai/fw-darija (37,352 docs) | gated, **no licence stated** — **excluded** (D4); cannot inherit ODC-By; do not download/budget |
+| projenix/Fineweb-Darija (46,534 docs / 29.5M words) | ODC-By, but **not used as-is** — cross-check reference only; reproduce selection ourselves from FineWeb-2 (D5). Never double-count with our selection |
+| atlasia/Moroccan-Darija-Wiki-Dataset | gated; card claims CC BY 4.0, inconsistent with Wikipedia CC BY-SA — **do not use**; take Wikimedia dump directly (D2) |
 | Casablanca speech (~48h, 8 dialects) | CC BY-NC-ND (conflicting catalogue entries) |
 | Mozilla Darija speech 100.34h | paid commercial licence (reported >$26k), no redistribution |
 | MTCD 64,222 / MAC 18,000 / DarijaBanking 7,200 | no explicit licence found |
@@ -29,6 +37,7 @@
 | DarijaMachaair >117K, DARIJA-C, ArDia | release/licence unverified |
 
 ## Rules
-- Provenance tag every training example (source, licence, native/translated/synthetic, script, region if known).
-- Dedup at source level — Atlaset/LID/SFT mixtures repackage the same ~20 sources; headline sizes double-count.
-- Eval sets (TerjamaBench, FLORES, Belebele, our human set) are never trained on.
+- Provenance tag every training example (source, licence, native/translated/synthetic, script, region if known) — schema in `PROVENANCE.md`; share-alike/copyleft/conflicting licences in the train pool require a dated `licence_decision` (D1–D5 in `../docs/decisions.md`).
+- Dedup at source level — Atlaset/LID/SFT mixtures repackage the same ~20 sources; headline sizes double-count. FineWeb-2 selection and projenix are the same underlying text — count once.
+- Eval sets (TerjamaBench, FLORES, Belebele, our human set) are never trained on. PADIC is eval/dev only (D1).
+- NC / gated / unclear sources (incl. DODa until D3 clarification, fw-darija per D4) never enter the train pool.

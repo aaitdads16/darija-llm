@@ -17,3 +17,10 @@ data/downloads/
 *.zip
 *.tar
 *.tar.gz
+
+# arabizi v0: pilot contains 500 native sentences (ODC-By compilation,
+# page copyright remains) -- local sample only, stats/excerpts committable
+data/arabizi-pilot/pilot.jsonl
+
+# tier-a provenance manifest (hashes/scores only, no corpus text)
+!data/tier-a/provenance.jsonl.gz

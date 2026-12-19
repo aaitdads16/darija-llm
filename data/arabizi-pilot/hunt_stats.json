@@ -1,0 +1,396 @@
+{
+ "run_date": "2026-12-19",
+ "seed": 20261219,
+ "method": "sentence-level lexicon/pattern heuristic v0 (common.py); precision/recall vs native judgement UNMEASURED",
+ "per_source": {
+  "fineweb2_ary_Arab_sample": {
+   "present": true,
+   "licence": "ODC-By 1.0 (compilation; page copyright remains)",
+   "pool": "candidate",
+   "docs": 30000,
+   "doc_labels": {
+    "msa": 25157,
+    "low_signal": 4094,
+    "darija": 583,
+    "mixed": 166
+   },
+   "sentences": 407022,
+   "sentences_pii_dropped": 24,
+   "tokens_total": 7729202,
+   "tokens_arabic": 7524323,
+   "tokens_latin": 41036,
+   "latin_classes": {
+    "arabizi_ma": 69,
+    "arabizi_non_ma": 114,
+    "digit_letter": 956,
+    "fr": 4328,
+    "en": 4038
+   },
+   "buckets_raw": {
+    "darija_arabic": 5897,
+    "mixed_script_darija": 67,
+    "arabic_matrix_code_switch": 75,
+    "fr_en_context": 41,
+    "arabizi_native": 5
+   },
+   "buckets_unique_new": {
+    "darija_arabic": 5820,
+    "mixed_script_darija": 67,
+    "arabic_matrix_code_switch": 72,
+    "fr_en_context": 39,
+    "arabizi_native": 5
+   },
+   "bucket_words_unique_new": {
+    "darija_arabic": 112862,
+    "mixed_script_darija": 1687,
+    "arabic_matrix_code_switch": 1668,
+    "fr_en_context": 503,
+    "arabizi_native": 137
+   },
+   "domains_top": {
+    "www.9esa.com": 2458,
+    "9isas.modareb.info": 1273,
+    "www.goud.ma": 401,
+    "www.9isas7star.com": 320,
+    "ary.wikipedia.org": 171,
+    "neooz.ma": 78,
+    "kifache.com": 72,
+    "www.anaqamaghribia.com": 59
+   },
+   "script_mixture_alpha_tokens": {
+    "arabic_share": 0.9946,
+    "latin_share": 0.0054
+   }
+  },
+  "projenix_fineweb_darija_sample": {
+   "present": true,
+   "licence": "ODC-By 1.0 (derivative; overlaps fineweb2_ary)",
+   "pool": "candidate",
+   "docs": 5000,
+   "doc_labels": {
+    "darija": 4260,
+    "msa": 133,
+    "low_signal": 353,
+    "mixed": 254
+   },
+   "sentences": 231051,
+   "sentences_pii_dropped": 58,
+   "tokens_total": 2771208,
+   "tokens_arabic": 2715680,
+   "tokens_latin": 27819,
+   "latin_classes": {
+    "arabizi_ma": 471,
+    "arabizi_non_ma": 103,
+    "digit_letter": 937,
+    "fr": 2517,
+    "en": 3193
+   },
+   "buckets_raw": {
+    "darija_arabic": 52222,
+    "fr_en_context": 505,
+    "arabic_matrix_code_switch": 393,
+    "mixed_script_darija": 262,
+    "arabizi_native": 94,
+    "arabizi_code_switch": 22
+   },
+   "buckets_unique_new": {
+    "darija_arabic": 50592,
+    "fr_en_context": 458,
+    "arabic_matrix_code_switch": 371,
+    "mixed_script_darija": 247,
+    "arabizi_native": 81,
+    "arabizi_code_switch": 22
+   },
+   "bucket_words_unique_new": {
+    "darija_arabic": 998530,
+    "fr_en_context": 6391,
+    "arabic_matrix_code_switch": 9178,
+    "mixed_script_darija": 6721,
+    "arabizi_native": 2035,
+    "arabizi_code_switch": 660
+   },
+   "domains_top": {
+    "www.9esa.com": 34097,
+    "9isas.modareb.info": 3343,
+    "www.9isas7star.com": 2572,
+    "www.goud.ma": 2503,
+    "ary.wikipedia.org": 1436,
+    "www.anaqamaghribia.com": 525,
+    "kifache.com": 408,
+    "ary.m.wikipedia.org": 244
+   },
+   "script_mixture_alpha_tokens": {
+    "arabic_share": 0.9899,
+    "latin_share": 0.0101
+   }
+  },
+  "wikipedia_ary_20231101": {
+   "present": true,
+   "licence": "CC BY-SA (share-alike, decision D2 pending)",
+   "pool": "quarantine_share_alike",
+   "docs": 8087,
+   "doc_labels": {
+    "low_signal": 3685,
+    "darija": 4210,
+    "short": 187,
+    "msa": 5
+   },
+   "sentences": 79271,
+   "sentences_pii_dropped": 22,
+   "tokens_total": 1125958,
+   "tokens_arabic": 1020192,
+   "tokens_latin": 14635,
+   "latin_classes": {
+    "arabizi_ma": 10,
+    "arabizi_non_ma": 25,
+    "digit_letter": 70,
+    "fr": 1329,
+    "en": 1002
+   },
+   "buckets_raw": {
+    "darija_arabic": 12306,
+    "fr_en_context": 189,
+    "mixed_script_darija": 402,
+    "arabic_matrix_code_switch": 487
+   },
+   "buckets_unique_new": {
+    "darija_arabic": 11292,
+    "mixed_script_darija": 385,
+    "arabic_matrix_code_switch": 467,
+    "fr_en_context": 184
+   },
+   "bucket_words_unique_new": {
+    "darija_arabic": 276302,
+    "mixed_script_darija": 11291,
+    "arabic_matrix_code_switch": 12774,
+    "fr_en_context": 2898
+   },
+   "domains_top": {
+    "ary.wikipedia.org": 12328
+   },
+   "script_mixture_alpha_tokens": {
+    "arabic_share": 0.9859,
+    "latin_share": 0.0141
+   }
+  },
+  "fineweb2_arb_Arab_msa_control": {
+   "present": true,
+   "licence": "ODC-By 1.0",
+   "pool": "control_only",
+   "docs": 5000,
+   "doc_labels": {
+    "msa": 4576,
+    "low_signal": 424
+   },
+   "sentences": 102673,
+   "sentences_pii_dropped": 2,
+   "tokens_total": 1953289,
+   "tokens_arabic": 1880415,
+   "tokens_latin": 33642,
+   "latin_classes": {
+    "arabizi_ma": 22,
+    "arabizi_non_ma": 25,
+    "digit_letter": 422,
+    "fr": 531,
+    "en": 5645
+   },
+   "buckets_raw": {
+    "mixed_script_darija": 43,
+    "darija_arabic": 5,
+    "arabic_matrix_code_switch": 5
+   },
+   "buckets_unique_new": {
+    "mixed_script_darija": 42,
+    "darija_arabic": 5,
+    "arabic_matrix_code_switch": 5
+   },
+   "bucket_words_unique_new": {
+    "mixed_script_darija": 1368,
+    "darija_arabic": 143,
+    "arabic_matrix_code_switch": 263
+   },
+   "domains_top": {
+    "www.syrfuture.com": 3,
+    "couponnat.com": 3,
+    "www.alrakoba.net": 3,
+    "btctopzbdk.netlify.app": 2,
+    "www.arabgt.com": 2,
+    "tradingeqfifq.netlify.app": 2,
+    "www.incontroristorantemodena.it": 2,
+    "www.3allemni.com": 2
+   },
+   "script_mixture_alpha_tokens": {
+    "arabic_share": 0.9824,
+    "latin_share": 0.0176
+   }
+  },
+  "fineweb2_arb_Latn_train": {
+   "present": true,
+   "licence": "ODC-By 1.0 (compilation; page copyright remains)",
+   "pool": "candidate",
+   "docs": 1965,
+   "doc_labels": {},
+   "sentences": 58196,
+   "sentences_pii_dropped": 2610,
+   "tokens_total": 1005245,
+   "tokens_arabic": 59336,
+   "tokens_latin": 877213,
+   "latin_classes": {
+    "arabizi_ma": 37677,
+    "arabizi_non_ma": 5625,
+    "digit_letter": 53994,
+    "fr": 24442,
+    "en": 33521
+   },
+   "buckets_raw": {
+    "arabizi_native": 5991,
+    "arabizi_code_switch": 2058,
+    "arabic_matrix_code_switch": 2,
+    "darija_arabic": 91,
+    "mixed_script_darija": 31
+   },
+   "buckets_unique_new": {
+    "arabizi_native": 4920,
+    "arabizi_code_switch": 1778,
+    "arabic_matrix_code_switch": 2,
+    "darija_arabic": 83,
+    "mixed_script_darija": 30
+   },
+   "bucket_words_unique_new": {
+    "arabizi_native": 111613,
+    "arabizi_code_switch": 58205,
+    "arabic_matrix_code_switch": 35,
+    "darija_arabic": 1779,
+    "mixed_script_darija": 931
+   },
+   "domains_top": {
+    "www.wladbladi.net": 2245,
+    "www.liknti.com": 607,
+    "www.alkhabar.tv": 291,
+    "mysite.ma": 269,
+    "perso.menara.ma": 228,
+    "bogooos-590.skyrock.com": 171,
+    "transversal.at": 141,
+    "www.anaqamaghribia.com": 100
+   },
+   "script_mixture_alpha_tokens": {
+    "arabic_share": 0.0634,
+    "latin_share": 0.9366
+   }
+  },
+  "fineweb2_arb_Latn_removed_sample": {
+   "present": true,
+   "licence": "ODC-By 1.0 (filter rejects: dup/low-quality)",
+   "pool": "quarantine_measurement",
+   "docs": 30000,
+   "doc_labels": {},
+   "sentences": 3482517,
+   "sentences_pii_dropped": 865,
+   "tokens_total": 12199257,
+   "tokens_arabic": 95299,
+   "tokens_latin": 5496822,
+   "latin_classes": {
+    "arabizi_ma": 25408,
+    "arabizi_non_ma": 12382,
+    "digit_letter": 72291,
+    "fr": 25171,
+    "en": 282593
+   },
+   "buckets_raw": {
+    "arabizi_native": 4488,
+    "arabizi_code_switch": 559,
+    "mixed_script_darija": 514,
+    "darija_arabic": 26,
+    "arabic_matrix_code_switch": 9
+   },
+   "buckets_unique_new": {
+    "arabizi_native": 3429,
+    "arabizi_code_switch": 455,
+    "mixed_script_darija": 295,
+    "darija_arabic": 20,
+    "arabic_matrix_code_switch": 4
+   },
+   "bucket_words_unique_new": {
+    "arabizi_native": 49322,
+    "arabizi_code_switch": 12821,
+    "mixed_script_darija": 6207,
+    "darija_arabic": 303,
+    "arabic_matrix_code_switch": 59
+   },
+   "domains_top": {
+    "www.wladbladi.net": 1111,
+    "paroles2chansons.lemonde.fr": 283,
+    "www.liknti.com": 178,
+    "zone-mp3.com": 100,
+    "duoliphotography.com": 99,
+    "www.garanegh.ma": 84,
+    "rewayamfarzena.blogspot.com": 75,
+    "genius.com": 68
+   },
+   "script_mixture_alpha_tokens": {
+    "arabic_share": 0.017,
+    "latin_share": 0.983
+   }
+  }
+ },
+ "unique_sentences_total": 81170,
+ "unique_by_bucket": {
+  "darija_arabic": 67812,
+  "mixed_script_darija": 1066,
+  "arabic_matrix_code_switch": 921,
+  "fr_en_context": 681,
+  "arabizi_native": 8435,
+  "arabizi_code_switch": 2255
+ },
+ "notes": [
+  "projenix overlaps fineweb2_ary (same CC text): unique yields are first-source-wins deduped by normalised sentence hash",
+  "wikipedia_ary is CC BY-SA quarantine (D2): counted, not pooled",
+  "arb_Latn_removed is filter rejects: quarantine_measurement pool",
+  "MSA control buckets = false-positive indicator for the heuristic"
+ ],
+ "fetch": {
+  "checked": "2026-12-19",
+  "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+  "configs": {
+   "ary_Latn": {
+    "http_status": 404,
+    "exists": false
+   },
+   "ary_Latn_removed": {
+    "http_status": 404,
+    "exists": false
+   },
+   "arq_Latn": {
+    "http_status": 404,
+    "exists": false
+   },
+   "arb_Latn": {
+    "http_status": 200,
+    "exists": true,
+    "files": 2,
+    "total_bytes": 4592991,
+    "paths": [
+     "data/arb_Latn/test/000_00000.parquet",
+     "data/arb_Latn/train/000_00000.parquet"
+    ]
+   },
+   "arb_Latn_removed": {
+    "http_status": 200,
+    "exists": true,
+    "files": 1,
+    "total_bytes": 154850940,
+    "paths": [
+     "data/arb_Latn_removed/train/000_00000.parquet"
+    ]
+   }
+  },
+  "arb_Latn_train_docs": 1965,
+  "arb_Latn_removed": {
+   "file_rows": 194172,
+   "file_row_groups": 195,
+   "file_bytes": 154850940,
+   "sampled_docs": 30000,
+   "sampling": "30 row groups evenly spaced (seeded offset 20261219), systematic every-k-th doc per group; cluster-correlated"
+  }
+ }
+}
