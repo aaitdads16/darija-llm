@@ -1,2 +1,30 @@
-# darija-llm
-Building the best open LLM for Moroccan Darija — data, benchmarks, training, evaluation. Research-grade, reproducible, honest metrics.
+# Darija LLM — Moroccan Darija language model research
+
+Long-horizon research project to build the best open LLM for **Moroccan Darija** — Arabic script, Arabizi (Latin script), and French–Darija code-switching — measured honestly against frontier and open baselines.
+
+**Status: Phase 0 (research & design), started 19 Dec 2026. No model trained yet. No performance claims.**
+
+## Why
+- Darija is used daily by 91.9% of Morocco's population (2024 census, as reported), yet no Darija foundation model trained from scratch at LLM scale exists; every credible Darija LLM is an adaptation of Gemma/Qwen (see `docs/landscape.md`).
+- Even Arabic-first models lose ~6 points from MSA to Moroccan on DialectalArabicMMLU; Moroccan was the lowest of five dialects (45.0% mean). Frontier models answer Darija prompts in MSA instead of Darija — register fidelity is the open problem.
+- Arabizi and code-switching — how Moroccans actually write — are essentially absent from existing instruction data.
+
+## Principles
+1. No invented numbers. Every claim sourced or labelled hypothesis.
+2. Evaluation before training: frozen, stratified, human-written held-out eval that synthetic data never touches.
+3. Licence-clean by default: permissive base model + data with verified licences; non-commercial sources flagged, never silently used.
+4. Register fidelity is a first-class metric (answer in the script/register the user used).
+5. Escalate only on evidence: LoRA SFT → high-rank/full SFT → CPT → tokenizer surgery, each gated by ablation.
+
+## Layout
+- `docs/landscape.md` — datasets, models, benchmarks (sourced, dated 19 Dec 2026)
+- `docs/strategy.md` — path, base-model shortlist, data recipe, compute plan
+- `docs/eval-plan.md` — evaluation suite design
+- `docs/novel-angles.md` — testable hypotheses / potential discoveries
+- `data/README.md` — dataset licence table
+- `ROADMAP.md` — phases and gates
+- `experiments/` — experiment log template
+- `src/`, `eval/` — code skeletons (Phase 1+)
+
+## Licence
+Code and docs: MIT (see LICENSE). Datasets and base models keep their own licences — see `data/README.md`.

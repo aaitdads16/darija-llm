@@ -1,0 +1,11 @@
+# EXP-YYYYMMDD-NN — title
+- Date / author:
+- Hypothesis:
+- Base model + exact checkpoint + licence:
+- Data version + provenance summary:
+- Method/config (rank, lr, seq, packing, precision, stack versions):
+- Compute (GPU, hours, tokens, measured tok/s):
+- Eval: suite version, metrics, baselines compared:
+- Result (incl. negative):
+- Failure examples:
+- Decision (promote / kill / iterate) + why:

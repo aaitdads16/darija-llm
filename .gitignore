@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+data/raw/
+data/processed/
+checkpoints/
+*.safetensors
+*.gguf
+.env
+# data audit v0: no bulk corpus / dumps in git (stats + tiny excerpts only)
+*.parquet
+*.arrow
+*.jsonl.gz
+data/audit-v0/*.jsonl
+!data/audit-v0/examples.jsonl
+data/downloads/
+*.zip
+*.tar
+*.tar.gz

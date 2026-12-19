@@ -1,0 +1,951 @@
+{
+ "seed": 20261219,
+ "token_factor_range": {
+  "darija_tokenizer_1.274": 1.274,
+  "mid_1.7": 1.7,
+  "qwen25_2.307": 2.307
+ },
+ "lexicon": {
+  "darija_markers": 187,
+  "msa_markers": 89,
+  "cap_per_marker": 3
+ },
+ "fineweb2_ary": {
+  "sample": {
+   "docs": 30000,
+   "words_ws_total": 9303430,
+   "by_label": {
+    "darija": {
+     "docs": 583,
+     "doc_pct": 1.94,
+     "words": 319861,
+     "word_pct": 3.44,
+     "mean_words": 548.6
+    },
+    "msa": {
+     "docs": 25157,
+     "doc_pct": 83.86,
+     "words": 7034287,
+     "word_pct": 75.61,
+     "mean_words": 279.6
+    },
+    "mixed": {
+     "docs": 166,
+     "doc_pct": 0.55,
+     "words": 38519,
+     "word_pct": 0.41,
+     "mean_words": 232.0
+    },
+    "low_signal": {
+     "docs": 4094,
+     "doc_pct": 13.65,
+     "words": 1910763,
+     "word_pct": 20.54,
+     "mean_words": 466.7
+    }
+   }
+  },
+  "cluster_bootstrap_darija": {
+   "n_clusters": 30,
+   "reps": 1000,
+   "doc_share_pct_ci95": [
+    1.72,
+    2.23
+   ],
+   "word_share_pct_ci95": [
+    2.72,
+    4.28
+   ]
+  },
+  "cluster_bootstrap_msa": {
+   "n_clusters": 30,
+   "reps": 1000,
+   "doc_share_pct_ci95": [
+    83.15,
+    84.52
+   ],
+   "word_share_pct_ci95": [
+    70.48,
+    80.62
+   ]
+  },
+  "sensitivity_grid": [
+   {
+    "d_thresh_per100": 1.0,
+    "ratio": 1.0,
+    "darija_doc_pct": 2.31,
+    "darija_words_in_sample": 390426,
+    "msa_doc_pct": 84.09,
+    "mixed_doc_pct": 0.0
+   },
+   {
+    "d_thresh_per100": 1.0,
+    "ratio": 1.5,
+    "darija_doc_pct": 2.0,
+    "darija_words_in_sample": 369153,
+    "msa_doc_pct": 83.8,
+    "mixed_doc_pct": 0.61
+   },
+   {
+    "d_thresh_per100": 1.0,
+    "ratio": 2.0,
+    "darija_doc_pct": 1.82,
+    "darija_words_in_sample": 356331,
+    "msa_doc_pct": 83.59,
+    "mixed_doc_pct": 0.99
+   },
+   {
+    "d_thresh_per100": 1.5,
+    "ratio": 1.0,
+    "darija_doc_pct": 2.29,
+    "darija_words_in_sample": 385252,
+    "msa_doc_pct": 84.09,
+    "mixed_doc_pct": 0.0
+   },
+   {
+    "d_thresh_per100": 1.5,
+    "ratio": 1.5,
+    "darija_doc_pct": 1.98,
+    "darija_words_in_sample": 363979,
+    "msa_doc_pct": 83.81,
+    "mixed_doc_pct": 0.6
+   },
+   {
+    "d_thresh_per100": 1.5,
+    "ratio": 2.0,
+    "darija_doc_pct": 1.8,
+    "darija_words_in_sample": 351157,
+    "msa_doc_pct": 83.63,
+    "mixed_doc_pct": 0.95
+   },
+   {
+    "d_thresh_per100": 2.0,
+    "ratio": 1.0,
+    "darija_doc_pct": 2.24,
+    "darija_words_in_sample": 340135,
+    "msa_doc_pct": 84.11,
+    "mixed_doc_pct": 0.0
+   },
+   {
+    "d_thresh_per100": 2.0,
+    "ratio": 1.5,
+    "darija_doc_pct": 1.94,
+    "darija_words_in_sample": 319861,
+    "msa_doc_pct": 83.86,
+    "mixed_doc_pct": 0.55
+   },
+   {
+    "d_thresh_per100": 2.0,
+    "ratio": 2.0,
+    "darija_doc_pct": 1.77,
+    "darija_words_in_sample": 307817,
+    "msa_doc_pct": 83.72,
+    "mixed_doc_pct": 0.86
+   },
+   {
+    "d_thresh_per100": 3.0,
+    "ratio": 1.0,
+    "darija_doc_pct": 2.04,
+    "darija_words_in_sample": 200577,
+    "msa_doc_pct": 84.22,
+    "mixed_doc_pct": 0.0
+   },
+   {
+    "d_thresh_per100": 3.0,
+    "ratio": 1.5,
+    "darija_doc_pct": 1.81,
+    "darija_words_in_sample": 186407,
+    "msa_doc_pct": 84.08,
+    "mixed_doc_pct": 0.37
+   },
+   {
+    "d_thresh_per100": 3.0,
+    "ratio": 2.0,
+    "darija_doc_pct": 1.68,
+    "darija_words_in_sample": 178776,
+    "msa_doc_pct": 84.05,
+    "mixed_doc_pct": 0.54
+   },
+   {
+    "d_thresh_per100": 4.0,
+    "ratio": 1.0,
+    "darija_doc_pct": 1.79,
+    "darija_words_in_sample": 154101,
+    "msa_doc_pct": 84.37,
+    "mixed_doc_pct": 0.0
+   },
+   {
+    "d_thresh_per100": 4.0,
+    "ratio": 1.5,
+    "darija_doc_pct": 1.67,
+    "darija_words_in_sample": 147262,
+    "msa_doc_pct": 84.33,
+    "mixed_doc_pct": 0.17
+   },
+   {
+    "d_thresh_per100": 4.0,
+    "ratio": 2.0,
+    "darija_doc_pct": 1.56,
+    "darija_words_in_sample": 141210,
+    "msa_doc_pct": 84.32,
+    "mixed_doc_pct": 0.29
+   }
+  ],
+  "doc_length_words": {
+   "mean": 310.1,
+   "p10": 83,
+   "p25": 114,
+   "median": 176,
+   "p75": 302,
+   "p90": 542,
+   "p99": 3144,
+   "max": 17423,
+   "total": 9303430
+  },
+  "doc_length_words_darija_only": {
+   "mean": 548.6,
+   "p10": 77,
+   "p25": 102,
+   "median": 167,
+   "p75": 286,
+   "p90": 640,
+   "p99": 10884,
+   "max": 13653,
+   "total": 319861
+  },
+  "density_per100": {
+   "darija": {
+    "mean": 0.4,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.268,
+    "p90": 0.943,
+    "p99": 7.042,
+    "max": 24.444,
+    "total": 11703
+   },
+   "msa": {
+    "mean": 3.4,
+    "p10": 1.205,
+    "p25": 2.208,
+    "median": 3.326,
+    "p75": 4.487,
+    "p90": 5.703,
+    "p99": 8.156,
+    "max": 13.71,
+    "total": 102728
+   }
+  },
+  "script": {
+   "mean_arabic_token_share": 0.9941,
+   "mean_latin_token_share": 0.0059,
+   "docs_latin_dominant_pct": 0.0,
+   "docs_any_latin_ge5_tokens_pct": 7.31,
+   "fr_codeswitch_docs_pct": 0.47,
+   "en_codeswitch_docs_pct": 0.63,
+   "arabizi_present_docs_pct": 0.02,
+   "latin_token_class_totals": {
+    "latin_fr": 4753,
+    "latin_en": 4495,
+    "latin_arabizi": 85,
+    "latin_other": 41658
+   },
+   "by_label_fr_codeswitch_pct": {
+    "darija": 2.06,
+    "msa": 0.4,
+    "mixed": 0.6,
+    "low_signal": 0.64
+   }
+  },
+  "dedup": {
+   "exact_dup_docs_in_sample": 0,
+   "exact_dup_pct": 0.0,
+   "minhash_lsh_candidate_pairs": 21,
+   "near_dup_pairs_jaccard_ge_0.8_verified": 0,
+   "docs_in_near_dup_pair_pct": 0.0,
+   "near_dup_subsample_docs": 8000,
+   "fineweb2_minhash_cluster_size": {
+    "mean": 3.169,
+    "pct_gt_1": 53.92,
+    "pct_ge_10": 5.52,
+    "max": 377,
+    "implied_removed_dup_docs_per_kept_doc": 2.169
+   }
+  },
+  "domains": {
+   "unique_domains": 5757,
+   "top10_domain_doc_share_pct": 12.52,
+   "top25": [
+    {
+     "domain": "kech24.com",
+     "docs": 546,
+     "doc_pct": 1.82,
+     "darija_docs": 1
+    },
+    {
+     "domain": "assabah.ma",
+     "docs": 535,
+     "doc_pct": 1.78,
+     "darija_docs": 0
+    },
+    {
+     "domain": "alyaoum24.com",
+     "docs": 480,
+     "doc_pct": 1.6,
+     "darija_docs": 2
+    },
+    {
+     "domain": "kifache.com",
+     "docs": 404,
+     "doc_pct": 1.35,
+     "darija_docs": 40
+    },
+    {
+     "domain": "goud.ma",
+     "docs": 387,
+     "doc_pct": 1.29,
+     "darija_docs": 140
+    },
+    {
+     "domain": "al3omk.com",
+     "docs": 358,
+     "doc_pct": 1.19,
+     "darija_docs": 2
+    },
+    {
+     "domain": "lakome2.com",
+     "docs": 288,
+     "doc_pct": 0.96,
+     "darija_docs": 2
+    },
+    {
+     "domain": "machahid24.com",
+     "docs": 266,
+     "doc_pct": 0.89,
+     "darija_docs": 2
+    },
+    {
+     "domain": "ar.lesiteinfo.com",
+     "docs": 263,
+     "doc_pct": 0.88,
+     "darija_docs": 2
+    },
+    {
+     "domain": "badil.info",
+     "docs": 228,
+     "doc_pct": 0.76,
+     "darija_docs": 2
+    },
+    {
+     "domain": "rue20.com",
+     "docs": 219,
+     "doc_pct": 0.73,
+     "darija_docs": 3
+    },
+    {
+     "domain": "alakhbar.press.ma",
+     "docs": 217,
+     "doc_pct": 0.72,
+     "darija_docs": 1
+    },
+    {
+     "domain": "ennaharonline.com",
+     "docs": 208,
+     "doc_pct": 0.69,
+     "darija_docs": 0
+    },
+    {
+     "domain": "siyassi.com",
+     "docs": 206,
+     "doc_pct": 0.69,
+     "darija_docs": 2
+    },
+    {
+     "domain": "dalil-rif.com",
+     "docs": 198,
+     "doc_pct": 0.66,
+     "darija_docs": 0
+    },
+    {
+     "domain": "almountakhab.com",
+     "docs": 188,
+     "doc_pct": 0.63,
+     "darija_docs": 0
+    },
+    {
+     "domain": "ar.hibapress.com",
+     "docs": 167,
+     "doc_pct": 0.56,
+     "darija_docs": 2
+    },
+    {
+     "domain": "le7tv.ma",
+     "docs": 165,
+     "doc_pct": 0.55,
+     "darija_docs": 2
+    },
+    {
+     "domain": "febrayer.com",
+     "docs": 154,
+     "doc_pct": 0.51,
+     "darija_docs": 2
+    },
+    {
+     "domain": "agadir24.info",
+     "docs": 139,
+     "doc_pct": 0.46,
+     "darija_docs": 1
+    },
+    {
+     "domain": "howiyapress.com",
+     "docs": 137,
+     "doc_pct": 0.46,
+     "darija_docs": 0
+    },
+    {
+     "domain": "chouftv.ma",
+     "docs": 120,
+     "doc_pct": 0.4,
+     "darija_docs": 0
+    },
+    {
+     "domain": "eremnews.com",
+     "docs": 119,
+     "doc_pct": 0.4,
+     "darija_docs": 0
+    },
+    {
+     "domain": "alousboue.com",
+     "docs": 112,
+     "doc_pct": 0.37,
+     "darija_docs": 0
+    },
+    {
+     "domain": "aabbir.com",
+     "docs": 112,
+     "doc_pct": 0.37,
+     "darija_docs": 1
+    }
+   ],
+   "tld_ma_doc_pct": 18.77
+  },
+  "language_score": {
+   "mean": 0.7,
+   "p10": 0.5050816535949707,
+   "p25": 0.577953577041626,
+   "median": 0.7252799868583679,
+   "p75": 0.875464916229248,
+   "p90": 0.9612686634063721,
+   "p99": 0.998580813407898,
+   "max": 1.0000030994415283,
+   "total": 21822
+  },
+  "language_score_by_label_mean": {
+   "darija": 0.9525,
+   "msa": 0.7205,
+   "mixed": 0.9101,
+   "low_signal": 0.7306
+  },
+  "wordlist_ratio_mean": 0.0195,
+  "dump_years": [
+   [
+    "CC-MAIN-2021-",
+    5286
+   ],
+   [
+    "CC-MAIN-2023-",
+    4812
+   ],
+   [
+    "CC-MAIN-2019-",
+    4586
+   ],
+   [
+    "CC-MAIN-2018-",
+    4075
+   ],
+   [
+    "CC-MAIN-2020-",
+    3613
+   ],
+   [
+    "CC-MAIN-2022-",
+    3375
+   ],
+   [
+    "CC-MAIN-2017-",
+    2161
+   ],
+   [
+    "CC-MAIN-2024-",
+    1529
+   ]
+  ],
+  "top_darija_markers": [
+   [
+    "غدا",
+    672
+   ],
+   [
+    "حاجه",
+    520
+   ],
+   [
+    "ديال",
+    473
+   ],
+   [
+    "شي",
+    409
+   ],
+   [
+    "هاد",
+    400
+   ],
+   [
+    "صحيح",
+    392
+   ],
+   [
+    "ليه",
+    380
+   ],
+   [
+    "باش",
+    359
+   ],
+   [
+    "ديك",
+    359
+   ],
+   [
+    "زنقه",
+    295
+   ],
+   [
+    "كيفاش",
+    274
+   ],
+   [
+    "غادي",
+    264
+   ],
+   [
+    "حيت",
+    242
+   ],
+   [
+    "هادي",
+    228
+   ],
+   [
+    "ماشي",
+    215
+   ],
+   [
+    "كاين",
+    210
+   ],
+   [
+    "اش",
+    189
+   ],
+   [
+    "صافي",
+    178
+   ],
+   [
+    "بزاف",
+    174
+   ],
+   [
+    "واش",
+    169
+   ],
+   [
+    "نقول",
+    154
+   ],
+   [
+    "راه",
+    151
+   ],
+   [
+    "لينا",
+    149
+   ],
+   [
+    "ديالو",
+    146
+   ],
+   [
+    "حنا",
+    140
+   ],
+   [
+    "ليها",
+    137
+   ],
+   [
+    "عندها",
+    136
+   ],
+   [
+    "علاش",
+    134
+   ],
+   [
+    "نعرف",
+    131
+   ],
+   [
+    "بحال",
+    130
+   ]
+  ],
+  "top_msa_markers": [
+   [
+    "ان",
+    21882
+   ],
+   [
+    "التي",
+    16787
+   ],
+   [
+    "الذي",
+    14039
+   ],
+   [
+    "هذا",
+    10093
+   ],
+   [
+    "خلال",
+    8812
+   ],
+   [
+    "حيث",
+    7819
+   ],
+   [
+    "هذه",
+    7794
+   ],
+   [
+    "لم",
+    5134
+   ],
+   [
+    "قد",
+    4845
+   ],
+   [
+    "عبر",
+    4718
+   ],
+   [
+    "ذلك",
+    3892
+   ],
+   [
+    "خاصه",
+    3029
+   ],
+   [
+    "فيما",
+    2950
+   ],
+   [
+    "الذين",
+    2737
+   ],
+   [
+    "جميع",
+    2290
+   ],
+   [
+    "ايضا",
+    2284
+   ],
+   [
+    "لكن",
+    2142
+   ],
+   [
+    "السابق",
+    1808
+   ],
+   [
+    "يتم",
+    1636
+   ],
+   [
+    "اكد",
+    1633
+   ],
+   [
+    "لدي",
+    1613
+   ],
+   [
+    "اذ",
+    1599
+   ],
+   [
+    "بينما",
+    1389
+   ],
+   [
+    "بالاضافه",
+    1383
+   ],
+   [
+    "يكون",
+    1359
+   ],
+   [
+    "ذاته",
+    1301
+   ],
+   [
+    "اعلن",
+    1299
+   ],
+   [
+    "نحو",
+    1262
+   ],
+   [
+    "وفق",
+    1245
+   ],
+   [
+    "نفسه",
+    1202
+   ]
+  ],
+  "extrapolation": {
+   "full_train_docs_card": 2365405,
+   "full_train_words_card": 843523994,
+   "sample_mean_words_per_doc": 310.1,
+   "card_mean_words_per_doc": 356.6,
+   "darija_doc_share": 0.0194,
+   "darija_word_share": 0.0344,
+   "est_darija_docs_full": 45967,
+   "est_darija_words_full_via_word_share": 29001177,
+   "est_darija_words_full_via_sample_mean": 25217882,
+   "est_darija_tokens_range": {
+    "darija_tokenizer_1.274": 36947500,
+    "mid_1.7": 49302002,
+    "qwen25_2.307": 66905717
+   },
+   "caveats": "lexicon heuristic; row-group cluster sampling; card word count method may differ from whitespace count; mixed/low_signal docs contain additional Darija not counted here"
+  }
+ },
+ "fineweb2_arb_msa_control": {
+  "sample": {
+   "docs": 5000,
+   "words_ws_total": 2398921,
+   "by_label": {
+    "msa": {
+     "docs": 4576,
+     "doc_pct": 91.52,
+     "words": 2266598,
+     "word_pct": 94.48,
+     "mean_words": 495.3
+    },
+    "low_signal": {
+     "docs": 424,
+     "doc_pct": 8.48,
+     "words": 132323,
+     "word_pct": 5.52,
+     "mean_words": 312.1
+    }
+   }
+  },
+  "doc_length_words": {
+   "mean": 479.8,
+   "p10": 91,
+   "p25": 150,
+   "median": 266,
+   "p75": 537,
+   "p90": 999,
+   "p99": 3633,
+   "max": 15050,
+   "total": 2398921
+  },
+  "script": {
+   "mean_arabic_token_share": 0.9846,
+   "mean_latin_token_share": 0.0154,
+   "docs_latin_dominant_pct": 0.06,
+   "docs_any_latin_ge5_tokens_pct": 20.24,
+   "fr_codeswitch_docs_pct": 0.14,
+   "en_codeswitch_docs_pct": 2.38,
+   "arabizi_present_docs_pct": 0.04,
+   "latin_token_class_totals": {
+    "latin_fr": 610,
+    "latin_en": 5996,
+    "latin_arabizi": 32,
+    "latin_other": 31148
+   },
+   "by_label_fr_codeswitch_pct": {
+    "darija": 0.0,
+    "msa": 0.15,
+    "mixed": 0.0,
+    "low_signal": 0.0
+   }
+  },
+  "dedup_exact_pct": 0.0
+ },
+ "projenix_fineweb_darija": {
+  "sample": {
+   "docs": 5000,
+   "words_ws_total": 3327753,
+   "by_label": {
+    "darija": {
+     "docs": 4260,
+     "doc_pct": 85.2,
+     "words": 3210942,
+     "word_pct": 96.49,
+     "mean_words": 753.7
+    },
+    "msa": {
+     "docs": 133,
+     "doc_pct": 2.66,
+     "words": 21612,
+     "word_pct": 0.65,
+     "mean_words": 162.5
+    },
+    "mixed": {
+     "docs": 254,
+     "doc_pct": 5.08,
+     "words": 56826,
+     "word_pct": 1.71,
+     "mean_words": 223.7
+    },
+    "low_signal": {
+     "docs": 353,
+     "doc_pct": 7.06,
+     "words": 38373,
+     "word_pct": 1.15,
+     "mean_words": 108.7
+    }
+   }
+  },
+  "doc_length_words": {
+   "mean": 665.6,
+   "p10": 74,
+   "p25": 102,
+   "median": 166,
+   "p75": 293,
+   "p90": 750,
+   "p99": 11369,
+   "max": 16406,
+   "total": 3327753
+  },
+  "script": {
+   "mean_arabic_token_share": 0.9751,
+   "mean_latin_token_share": 0.0249,
+   "docs_latin_dominant_pct": 0.12,
+   "docs_any_latin_ge5_tokens_pct": 23.32,
+   "fr_codeswitch_docs_pct": 1.7,
+   "en_codeswitch_docs_pct": 2.42,
+   "arabizi_present_docs_pct": 0.8,
+   "latin_token_class_totals": {
+    "latin_fr": 2888,
+    "latin_en": 3424,
+    "latin_arabizi": 511,
+    "latin_other": 32049
+   },
+   "by_label_fr_codeswitch_pct": {
+    "darija": 1.69,
+    "msa": 1.5,
+    "mixed": 2.76,
+    "low_signal": 1.13
+   }
+  },
+  "dedup_exact_pct": 0.0,
+  "their_score_columns_present": [
+   "darija_per100",
+   "msa_per100",
+   "distinct_darija_markers"
+  ]
+ },
+ "wikipedia_ary_20231101": {
+  "articles_in_sample": 8087,
+  "sample": {
+   "docs": 8087,
+   "words_ws_total": 1142006,
+   "by_label": {
+    "darija": {
+     "docs": 4210,
+     "doc_pct": 52.06,
+     "words": 844623,
+     "word_pct": 73.96,
+     "mean_words": 200.6
+    },
+    "msa": {
+     "docs": 5,
+     "doc_pct": 0.06,
+     "words": 4281,
+     "word_pct": 0.37,
+     "mean_words": 856.2
+    },
+    "low_signal": {
+     "docs": 3685,
+     "doc_pct": 45.57,
+     "words": 288885,
+     "word_pct": 25.3,
+     "mean_words": 78.4
+    },
+    "short": {
+     "docs": 187,
+     "doc_pct": 2.31,
+     "words": 4217,
+     "word_pct": 0.37,
+     "mean_words": 22.6
+    }
+   }
+  },
+  "doc_length_words": {
+   "mean": 141.2,
+   "p10": 39,
+   "p25": 63,
+   "median": 99,
+   "p75": 169,
+   "p90": 242,
+   "p99": 933,
+   "max": 5808,
+   "total": 1142006
+  },
+  "script": {
+   "mean_arabic_token_share": 0.9915,
+   "mean_latin_token_share": 0.0085,
+   "docs_latin_dominant_pct": 0.05,
+   "docs_any_latin_ge5_tokens_pct": 6.28,
+   "fr_codeswitch_docs_pct": 0.37,
+   "en_codeswitch_docs_pct": 0.43,
+   "arabizi_present_docs_pct": 0.01,
+   "latin_token_class_totals": {
+    "latin_fr": 1359,
+    "latin_en": 1093,
+    "latin_arabizi": 18,
+    "latin_other": 13510
+   },
+   "by_label_fr_codeswitch_pct": {
+    "darija": 0.59,
+    "msa": 0.0,
+    "mixed": 0.0,
+    "low_signal": 0.14
+   }
+  },
+  "dedup_exact_pct": 0.45,
+  "est_tokens_range": {
+   "darija_tokenizer_1.274": 1454915,
+   "mid_1.7": 1941410,
+   "qwen25_2.307": 2634607
+  }
+ }
+}

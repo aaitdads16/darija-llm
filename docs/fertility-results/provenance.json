@@ -1,0 +1,85 @@
+{
+  "darija_fw_filtered": {
+    "dataset": "projenix/Fineweb-Darija",
+    "config": "default",
+    "split": "train",
+    "dataset_sha": "d5f81032772a3bb8509284a11ea13a186323e1ed",
+    "gated": false,
+    "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+    "note": "FineWeb-2 ary_Arab docs kept by a Darija lexicon/dialect filter; filter is the dataset author's, not independently validated here",
+    "n": 400
+  },
+  "darija_fw_rawlabel": {
+    "dataset": "HuggingFaceFW/fineweb-2",
+    "config": "ary_Arab",
+    "split": "train",
+    "dataset_sha": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+    "gated": false,
+    "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+    "note": "Raw GlotLID ary_Arab label; known heavy MSA contamination",
+    "n": 400
+  },
+  "darija_wiki": {
+    "dataset": "wikimedia/wikipedia",
+    "config": "20231101.ary",
+    "split": "train",
+    "dataset_sha": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "gated": false,
+    "licence": "CC BY-SA 3.0 / GFDL",
+    "note": "Moroccan Wikipedia; formal/encyclopedic register, not vernacular",
+    "n": 400
+  },
+  "msa_fw": {
+    "dataset": "HuggingFaceFW/fineweb-2",
+    "config": "arb_Arab",
+    "split": "train",
+    "dataset_sha": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+    "gated": false,
+    "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+    "note": "MSA control, web domain",
+    "n": 400
+  },
+  "fr_fw": {
+    "dataset": "HuggingFaceFW/fineweb-2",
+    "config": "fra_Latn",
+    "split": "train",
+    "dataset_sha": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+    "gated": false,
+    "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+    "note": "French control, web domain",
+    "n": 400
+  },
+  "en_fw": {
+    "dataset": "HuggingFaceFW/fineweb",
+    "config": "sample-10BT",
+    "split": "train",
+    "dataset_sha": "9bb295ddab0e05d785b879661af7260fed5140fc",
+    "gated": false,
+    "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+    "note": "English control, web domain",
+    "n": 400
+  },
+  "codeswitch_web": {
+    "dataset": "projenix/Fineweb-Darija",
+    "config": "default",
+    "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+    "note": "sentences with >=4 Arabic-script words and >=2 Latin words mined from Darija-filtered web docs; Latin spans may include names/loanwords, not only FR code-switch",
+    "n_candidates_scanned": 73837,
+    "n": 376
+  },
+  "arabizi_authored": {
+    "licence": "authored for this audit (CC0 intent)",
+    "note": "AI-authored frames, slot-filled; NOT native-validated; exploratory only",
+    "n": 200
+  },
+  "codeswitch_authored": {
+    "licence": "authored for this audit (CC0 intent)",
+    "note": "AI-authored, half Arabic-script+FR, half Arabizi+FR; NOT native-validated; exploratory only",
+    "n": 200
+  },
+  "arabizi_translit_paired": {
+    "licence": "derived from darija_fw_filtered (ODC-By 1.0)",
+    "note": "deterministic consonantal transliteration of the exact darija_fw_filtered sentences; understates real Arabizi length (short vowels unwritten); paired lower bound",
+    "n": 400
+  }
+}

@@ -1,0 +1,57 @@
+== verifying checkpoints ==
+  Qwen/Qwen3.5-4B-Base: {'exists': True, 'gated': False, 'private': False, 'sha': '1001bb4d826a52d1f399e183466143f4da7b741b', 'license_tags': ['license:apache-2.0'], 'last_modified': '2026-04-23 11:13:30+00:00'}
+  Qwen/Qwen3.5-9B-Base: {'exists': True, 'gated': False, 'private': False, 'sha': '68c46c4b3498877f3ef123c856ecfde50c39f404', 'license_tags': ['license:apache-2.0'], 'last_modified': '2026-04-23 12:04:39+00:00'}
+  Qwen/Qwen3.5-4B: {'exists': True, 'gated': False, 'private': False, 'sha': '851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a', 'license_tags': ['license:apache-2.0'], 'last_modified': '2026-03-02 00:52:52+00:00'}
+  Qwen/Qwen3-4B: {'exists': True, 'gated': False, 'private': False, 'sha': '1cfa9a7208912126459214e8b04321603b3df60c', 'license_tags': ['license:apache-2.0'], 'last_modified': '2025-07-26 03:46:39+00:00'}
+  Qwen/Qwen3-8B: {'exists': True, 'gated': False, 'private': False, 'sha': 'b968826d9c46dd6066d109eabc6255188de91218', 'license_tags': ['license:apache-2.0'], 'last_modified': '2025-07-26 03:49:13+00:00'}
+  Qwen/Qwen3-14B: {'exists': True, 'gated': False, 'private': False, 'sha': '40c069824f4251a91eefaf281ebe4c544efd3e18', 'license_tags': ['license:apache-2.0'], 'last_modified': '2025-07-26 03:49:23+00:00'}
+  google/gemma-4-E4B: {'exists': True, 'gated': False, 'private': False, 'sha': '11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd', 'license_tags': ['license:apache-2.0'], 'last_modified': '2026-11-03 16:10:47+00:00'}
+  google/gemma-4-12B: {'exists': True, 'gated': False, 'private': False, 'sha': '1a2c7729392586f5ecddae8807ee2ef741eabb9a', 'license_tags': ['license:apache-2.0'], 'last_modified': '2026-10-30 15:47:33+00:00'}
+  mistralai/Ministral-3-8B-Base-2512: {'exists': True, 'gated': False, 'private': False, 'sha': 'd4883f9b36aa2e5d775730d3fdba3d30de51a8ef', 'license_tags': ['license:apache-2.0'], 'last_modified': '2026-01-15 11:17:01+00:00'}
+  mistralai/Ministral-3-14B-Base-2512: {'exists': True, 'gated': False, 'private': False, 'sha': '5b0ceedbb42dff466ae60b258ba296f32da51384', 'license_tags': ['license:apache-2.0'], 'last_modified': '2026-01-15 11:16:43+00:00'}
+  Qwen/Qwen2.5-7B: {'exists': True, 'gated': False, 'private': False, 'sha': 'd149729398750b98c0af14eb82c78cfe92750796', 'license_tags': ['license:apache-2.0'], 'last_modified': '2024-09-25 12:32:32+00:00'}
+  humain-ai/ALLaM-7B-Instruct-preview: {'exists': True, 'gated': False, 'private': False, 'sha': 'a28dd1e67420cde72d3629c8633a974cf7d9c366', 'license_tags': ['license:apache-2.0'], 'last_modified': '2025-07-14 09:06:47+00:00'}
+  QCRI/Fanar-1-9B: {'exists': True, 'gated': False, 'private': False, 'sha': 'd33480ed13158518a0902a1d4ac00d66cf4086a9', 'license_tags': ['license:apache-2.0'], 'last_modified': '2025-07-15 07:19:28+00:00'}
+  meta-llama/Llama-3.1-8B: {'exists': True, 'gated': 'manual', 'private': False, 'sha': 'd04e592bb4f6aa9cfee91e2e20afa771667e1d4b', 'license_tags': ['license:llama3.1'], 'last_modified': '2024-10-16 22:00:37+00:00'}
+  inception42/Jais-2-8B-Chat: {'exists': True, 'gated': 'auto', 'private': False, 'sha': 'da0e1639cd92b508b24120f7f77f5270a8465dc4', 'license_tags': ['license:apache-2.0'], 'last_modified': '2026-08-18 09:59:48+00:00'}
+  OiQ/daa-tokenizers: {'exists': True, 'gated': False, 'private': False, 'sha': '765c3ccc5ca8e01f7e8bbea784fdd074f9965b70', 'license_tags': ['license:mit'], 'last_modified': '2026-06-26 06:33:54+00:00'}
+  SI2M-Lab/DarijaBERT: {'exists': True, 'gated': False, 'private': False, 'sha': '4025e5465fc6b3c9aa516839dd0bd039fa2e6d99', 'license_tags': [], 'last_modified': '2024-09-25 10:23:30+00:00'}
+== loading tokenizers (files only) ==
+  Qwen/Qwen3.5-4B-Base::tokenizer.json: vocab=248066 sha256=fe000e3ed39e error=None
+  Qwen/Qwen3.5-9B-Base::tokenizer.json: vocab=248066 sha256=fe000e3ed39e error=None
+  Qwen/Qwen3.5-4B::tokenizer.json: vocab=248070 sha256=5f9e4d4901a9 error=None
+  Qwen/Qwen3-4B::tokenizer.json: vocab=151669 sha256=aeb13307a71a error=None
+  Qwen/Qwen3-8B::tokenizer.json: vocab=151669 sha256=aeb13307a71a error=None
+  Qwen/Qwen3-14B::tokenizer.json: vocab=151669 sha256=aeb13307a71a error=None
+  google/gemma-4-E4B::tokenizer.json: vocab=262144 sha256=7b512484de74 error=None
+  google/gemma-4-12B::tokenizer.json: vocab=262144 sha256=42cacba08980 error=None
+  mistralai/Ministral-3-8B-Base-2512::tokenizer.json: vocab=131072 sha256=577575622324 error=None
+  mistralai/Ministral-3-14B-Base-2512::tokenizer.json: vocab=131072 sha256=577575622324 error=None
+  Qwen/Qwen2.5-7B::tokenizer.json: vocab=151665 sha256=c0382117ea32 error=None
+  humain-ai/ALLaM-7B-Instruct-preview::tokenizer.model: vocab=64000 sha256=feff3deb3537 error=None
+  QCRI/Fanar-1-9B::tokenizer.json: vocab=128256 sha256=7de5bbab0e39 error=None
+  meta-llama/Llama-3.1-8B::tokenizer.json: vocab=None sha256= error=HTTP 401 downloading tokenizer.json
+  inception42/Jais-2-8B-Chat::tokenizer.json: vocab=None sha256= error=HTTP 401 downloading tokenizer.json
+  OiQ/daa-tokenizers::tokenizers/shared_wordpiece_32000.json: vocab=32000 sha256=2b7f3ea6efe5 error=None
+  OiQ/daa-tokenizers::tokenizers/shared_bpe_32000.json: vocab=32000 sha256=bc681eb69441 error=None
+  SI2M-Lab/DarijaBERT::tokenizer.json: vocab=80000 sha256=c48ef2812a1d error=None
+== building slices ==
+  [darija_fw_filtered] pool=2067 batches=6 chosen=400
+  [darija_fw_rawlabel] pool=1976 batches=6 chosen=400
+  [darija_wiki] pool=1970 batches=6 chosen=400
+  [msa_fw] pool=2080 batches=6 chosen=400
+  [fr_fw] pool=2338 batches=6 chosen=400
+  [en_fw] pool=2383 batches=6 chosen=400
+  [codeswitch_web] scanned=73837 chosen=376
+== measuring ==
+  [darija_fw_filtered] n=400 ws_words=7095
+  [darija_fw_rawlabel] n=400 ws_words=8675
+  [darija_wiki] n=400 ws_words=7150
+  [msa_fw] n=400 ws_words=8374
+  [fr_fw] n=400 ws_words=6917
+  [en_fw] n=400 ws_words=6936
+  [codeswitch_web] n=376 ws_words=7307
+  [arabizi_authored] n=200 ws_words=2283
+  [codeswitch_authored] n=200 ws_words=2580
+  [arabizi_translit_paired] n=400 ws_words=7095
+done -> /home/hatch/workspace/darija-llm/docs/fertility-results/results.json, results.csv, samples.jsonl
