@@ -37,8 +37,9 @@ gitignored `data/raw/audit-v0/` — no bulk corpus is committed.
    near-duplicates (Jaccard ≥0.8) in sample; FineWeb-2 removed on average
    2.17 duplicate docs per kept doc (`minhash_cluster_size` mean 3.17).
 7. **Licence blockers are decisions, not discoveries:** PADIC (GPLv3),
-   Wikipedia (CC BY-SA), DODa (MIT vs CC BY-NC conflict + gated audio),
-   fw-darija (gated, no licence). See §4 — five decisions for Aymane.
+   Wikipedia (CC BY-SA), DODa (CC BY-NC per its LICENSE file),
+   fw-darija (gated, no licence). See §4. Decided 19 Dec 2026: Wikipedia
+   and DODa in (release therefore non-commercial), PADIC out.
    Nothing NC/gated/unclear was downloaded into any pool.
 
 
@@ -53,7 +54,7 @@ gitignored `data/raw/audit-v0/` — no bulk corpus is committed.
 | `wikimedia/wikipedia`, config `20231101.ary` | `b04c8d1ceb2f5cd4588862100d08de323dccfbaa` | no | CC BY-SA 3.0 + GFDL (card); site text CC BY-SA 4.0 | parquet 4.67 MB | sampled (audit only, quarantine) |
 | `atlasia/Moroccan-Darija-Wiki-Dataset` | `29eb0cf42efc13df7b134956dc321e0de327a528` | **auto** | CC BY 4.0 (card) — inconsistent with Wikipedia CC BY-SA | 10,044 articles, 14.8 MB | metadata only |
 | `atlasia/DODa-audio-dataset` | `588aec51a3f007fa23082766ce801c483b5cc0bb` | **auto** | MIT (card) | 12,743 clips, download 1.29 GB | metadata only |
-| PADIC (SourceForge) | n/a | no | GPLv3 | 6,400 parallel sentences/variety (paper); Moroccan added in later extension (Casablanca/Rabat) | metadata only — copyleft decision pending |
+| PADIC (SourceForge) | n/a | no | GPLv3 | 6,400 parallel sentences/variety (paper); Moroccan added in later extension (Casablanca/Rabat) | metadata only — excluded from training (D1) |
 
 Corrections to Phase 0 (`data/README.md`, `docs/landscape.md`):
 
@@ -209,37 +210,46 @@ within FineWeb-2. Wikipedia exact-duplicate rate: 0.45%.
   at unknown precision. Not counted in the budget.
 
 
-## 4. Licence decisions needed from Aymane
+## 4. Licence decisions (D1–D3 decided 19 Dec 2026; D4–D5 open)
 
 Each decision is recorded in provenance records via `licence_decision`
 (see `data/PROVENANCE.md`). Default until decided: quarantine/eval-only.
 
-- **D1 — PADIC (GPLv3).** 6,400 parallel sentences/variety; Moroccan
-  (Casablanca/Rabat) added after the 2015 paper (~37k words/variety in the
-  paper's table — negligible token volume, value is parallel quality).
-  GPLv3 copyleft clearly covers redistributing the corpus; whether it
-  reaches model weights trained on it is legally unsettled. Options:
-  (a) eval/dev only [recommended until a legal view exists],
-  (b) train + GPL-aware release, (c) exclude entirely. Cost of (a) is
-  near zero at this size.
-- **D2 — Moroccan Wikipedia (CC BY-SA).** Card says CC BY-SA 3.0 + GFDL;
-  site text is CC BY-SA 4.0. 20231101 dump: 8,087 articles, 1.14M words
-  (~2.8–3.1M tokens). Live site (19 Dec 2026): 21,280 articles, 5.35M
-  article words — a fresh dump roughly quintuples it. Share-alike binds
-  redistribution of the text/derivative databases; weights are grey.
-  Options: (a) include as a labelled `formal_darija_wiki` slice with
-  attribution + SA noted on the data card [recommended if the release
-  data card can carry per-slice licences], (b) quarantine. Do **not** use
-  the atlasia repack (gated; card claims CC BY 4.0, inconsistent with
-  Wikipedia's SA terms) — take the Wikimedia dump directly.
-- **D3 — DODa licence conflict.** DODa text: paper says MIT
-  (Outchakoucht & Es-Samaali 2021), project site says CC BY-NC 4.0.
-  Treat as **NC until clarified in writing** — do not train on it.
-  DODa-audio: card states MIT but access is gated (12,743 clips;
-  Arabic + Latin transcripts + English — exactly the Arabizi pairing we
-  lack). Action: request access, re-verify terms on grant, and ask the
-  maintainers to resolve the text licence conflict. Metadata only until
-  then.
+**D1–D3 decided by Aymane on 19 Dec 2026** (recorded below; carry into
+provenance as `licence_decision: {decision, decided_by: "Aymane",
+date: "2026-12-19"}`). D4–D5 remain open.
+
+- **D1 — PADIC (GPLv3). DECIDED: excluded from training.** 6,400 parallel
+  sentences/variety; Moroccan (Casablanca/Rabat) added after the 2015
+  paper (~37k words/variety — negligible volume). GPLv3 copyleft clearly
+  covers redistributing the corpus; whether it reaches model weights is
+  legally unsettled. Allowed for internal, undistributed tooling only
+  (dialect-ID / MSA-leakage filter development, lexicon checks) and as
+  dev data; never `train`, never redistributed.
+- **D2 — Moroccan Wikipedia (CC BY-SA). DECIDED: approved for training.**
+  Card says CC BY-SA 3.0 + GFDL; site text is CC BY-SA 4.0. 20231101 dump:
+  8,087 articles, 1.14M words; live site (19 Dec 2026): 21,280 articles,
+  5.35M article words. Include as a labelled `formal_darija_wiki` slice
+  (`licence_status: share_alike`, `approved_train`), attribution on the
+  data card, and any processed/filtered Wikipedia text published only
+  under CC BY-SA. Cap its share of the mix (formal register). Take the
+  Wikimedia dump directly, not the atlasia repack (gated; card claims
+  CC BY 4.0, inconsistent with SA terms). Residual risk: whether weights
+  are an SA "adaptation" is unsettled.
+- **D3 — DODa (text). DECIDED: approved for training, release becomes
+  non-commercial.** The MIT-vs-NC conflict is resolved: the repo's current
+  `LICENSE` file (github.com/darija-open-dataset/dataset, checked 19 Dec
+  2026) is *Creative Commons Attribution-NonCommercial 4.0*, and its
+  README says commercial use needs the authors' permission. Aymane chose
+  to train on it anyway (`licence_status: non_commercial`,
+  `approved_train`). Consequences: (1) any model trained on DODa is
+  released for non-commercial use only; (2) attribution to Outchakoucht &
+  Es-Samaali (arXiv 2103.09687, 2405.13016); (3) keep DODa rows separable
+  by `source.dataset_id` so a commercial-clean variant can be retrained
+  without them; (4) DODa-500K is ~90% synthetic (452K of 500K rows): tag
+  those `synthetic` and prefer the ~48K human rows.
+  DODa-audio (separate, atlasia, gated, card says MIT) is not covered by
+  this decision: request access and re-verify terms on grant.
 - **D4 — sawalni-ai/fw-darija.** Gated, **no licence stated** (37,352
   docs). Cannot inherit ODC-By by assumption. Options: (a) exclude
   [recommended — our own/projenix filtering supersedes it], (b) contact
@@ -261,10 +271,11 @@ Licence-clean, native, Arabic-script Darija available today:
 |---|---:|---:|---|
 | FineWeb-2 ary, Darija-dominant (default filter) | 25–29M | 52–70M | ODC-By, ready to build |
 | — high-precision core (density ≥3/100) | ~15–17M | ~31–41M | subset of above |
-| Moroccan Wikipedia 20231101 | 1.14M | 2.8–3.1M | CC BY-SA, decision D2 |
-| Moroccan Wikipedia fresh dump (live size) | ~5.35M | ~13–15M | CC BY-SA, decision D2 |
-| PADIC Moroccan | ~0.04M | ~0.1M | GPLv3, decision D1 |
-| DODa-audio transcripts | unknown (12,743 short clips) | unknown | gated MIT, decision D3 |
+| Moroccan Wikipedia 20231101 | 1.14M | 2.8–3.1M | CC BY-SA, approved (D2) |
+| Moroccan Wikipedia fresh dump (live size) | ~5.35M | ~13–15M | CC BY-SA, approved (D2) |
+| PADIC Moroccan | ~0.04M | ~0.1M | GPLv3, excluded from training (D1) |
+| DODa text (human rows) | not yet measured (~48K entries) | not yet measured | CC BY-NC, approved (D3); makes release non-commercial |
+| DODa-audio transcripts | unknown (12,743 short clips) | unknown | gated MIT, access not yet requested |
 | Arabizi / FR code-switch from mined sources | ~0 | ~0 | must construct |
 
 Planning read for Phase 2/3:
@@ -278,7 +289,7 @@ Planning read for Phase 2/3:
   enough for a pilot with replay, not enough for CPT at NileChat scale;
   multi-epoch + synthetic expansion decisions need the Phase 3 ablation
   evidence first.
-- Do not budget fw-darija, Atlaset, or any NC/gated source. Do not
+- Do not budget fw-darija, Atlaset, or any gated/unclear source; DODa is the one approved NC source (D3). Do not
   double-count projenix + our own FineWeb-2 selection (same text).
 - Biggest data risks, in order: (1) register purity of the
   Darija-dominant slice (news-with-Darija vs spoken Darija),

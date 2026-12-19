@@ -12,7 +12,7 @@ Long-horizon research project to build the best open LLM for **Moroccan Darija**
 ## Principles
 1. No invented numbers. Every claim sourced or labelled hypothesis.
 2. Evaluation before training: frozen, stratified, human-written held-out eval that synthetic data never touches.
-3. Licence-clean by default: permissive base model + data with verified licences; non-commercial sources flagged, never silently used.
+3. Licence-clean by default: permissive base model + data with verified licences; non-commercial sources flagged, never silently used. Owner decision 19 Dec 2026: DODa (CC BY-NC) is used, so model releases are non-commercial unless retrained without it.
 4. Register fidelity is a first-class metric (answer in the script/register the user used).
 5. Escalate only on evidence: LoRA SFT → high-rank/full SFT → CPT → tokenizer surgery, each gated by ablation.
 

@@ -32,7 +32,7 @@ SELF_TEST = [
      "origin_type": "native", "script": "arab", "language": "ary",
      "pool": "quarantine",
      "eval_contamination": {"checked": False, "overlap": False}},
-    # INVALID: NC source in train pool
+    # INVALID: NC source in train pool without an owner decision
     {"example_id": "bad:1",
      "source": {"dataset_id": "bad", "revision": "x",
                 "retrieved": "2026-12-19"},
@@ -56,8 +56,28 @@ SELF_TEST = [
      "origin_type": "native", "script": "arab", "language": "ary",
      "pool": "train",
      "eval_contamination": {"checked": False, "overlap": False}},
+    # valid: NC source in train with dated owner approval (DODa, 19 Dec 2026)
+    {"example_id": "darija-open-dataset/dataset:1",
+     "source": {"dataset_id": "darija-open-dataset/dataset", "revision": "x",
+                "retrieved": "2026-12-19"},
+     "licence": "CC-BY-NC-4.0", "licence_status": "non_commercial",
+     "licence_decision": {"decision": "approved_train", "decided_by": "Aymane",
+                          "date": "2026-12-19"},
+     "origin_type": "native", "script": "arab", "language": "ary",
+     "pool": "train",
+     "eval_contamination": {"checked": True, "overlap": False}},
+    # INVALID: share-alike in train with decision still pending
+    {"example_id": "bad:4",
+     "source": {"dataset_id": "bad", "revision": "x",
+                "retrieved": "2026-12-19"},
+     "licence": "CC-BY-SA-4.0", "licence_status": "share_alike",
+     "licence_decision": {"decision": "pending", "decided_by": "Aymane",
+                          "date": "2026-12-19"},
+     "origin_type": "native", "script": "arab", "language": "ary",
+     "pool": "train",
+     "eval_contamination": {"checked": True, "overlap": False}},
 ]
-EXPECT_VALID = [True, True, False, False, False]
+EXPECT_VALID = [True, True, False, False, False, True, False]
 
 
 def main():
