@@ -29,7 +29,8 @@ All figures from `data/audit-v0/stats.json` (seed 20261219) unless marked
 - **No duplication left to remove at sample level** (0 exact, 0 verified
   near-dup pairs); FineWeb-2 already collapsed clusters (mean cluster size
   3.17).
-- Licence status blocks four of the eight sources inspected (§4).
+- Every training source, FineWeb-2 included, waits on a licence call from
+  Aymane (§4, D1–D7); four of the eight inspected are gated or unlicensed.
 
 ## 1. Sources inspected (exact ids, revisions, licences — checked 19 Dec 2026)
 
@@ -190,25 +191,6 @@ The ~46k-doc estimate matches projenix's independent 46,534 docs /
 
 ## 4. Licence decisions needed from Aymane
 
-Every item below is **pending owner decision**. Nothing in this list has
-been downloaded beyond what §1 records, and nothing goes into a training
-mix until Aymane decides. The "proposal" column is a suggestion to react
-to, not a decision.
-
-| # | Source | Issue | Options | Proposal (not decided) | Status |
-|---|---|---|---|---|---|
-| L1 | FineWeb-2 `ary_Arab` | ODC-By 1.0 covers the compilation only; page copyright and Common Crawl terms still apply | (a) use for training with attribution + no raw-text redistribution; (b) exclude | (a) — standard practice for FineWeb-derived training data; keep the provenance tags | **Pending owner decision** |
-| L2 | Moroccan Wikipedia (`wikimedia/wikipedia` 20231101.ary) | CC BY-SA 3.0 + GFDL (card); site text CC BY-SA 4.0. Share-alike may attach to redistributed derived *datasets*; how it applies to model weights is unsettled | (a) train, never redistribute derived text, attribute in model card; (b) eval/seed-positive only; (c) exclude | (b) until the release licence is chosen, then revisit | **Pending owner decision** |
-| L3 | atlasia/Moroccan-Darija-Wiki-Dataset | Gated; card says CC BY 4.0, which conflicts with Wikipedia's CC BY-SA | (a) ignore and use the upstream dump (L2) instead; (b) accept gate and use under CC BY-SA terms | (a) — upstream dump has the same content with a clear licence | **Pending owner decision** |
-| L4 | PADIC (SourceForge) | GPLv3 copyleft on 6,400 parallel sentences per variety | (a) eval only; (b) train and accept copyleft risk on outputs; (c) exclude | (a) | **Pending owner decision** |
-| L5 | atlasia/DODa-audio-dataset | Gated (auto); MIT on card; transcripts in Latin and Arabic script — a rare Arabizi source | (a) Aymane accepts the gate on his HF account, then audit transcripts; (b) skip | (a) — the only audited candidate with authored Arabizi | **Pending owner decision** (needs Aymane's HF account) |
-| L6 | sawalni-ai/fw-darija | Gated, **no licence stated**; cannot inherit ODC-By | (a) ask the authors for a licence; (b) exclude | (b) for now; overlaps L1 anyway | **Pending owner decision** |
-| L7 | projenix/Fineweb-Darija | ODC-By; uploader provenance unknown; created the day before this audit | (a) cross-check only; (b) use as a filtered shortcut | (a) — our own filter on L1 reaches the same docs | **Pending owner decision** |
-
-Gated evaluation sets outside this audit (FLORES+ ary, TerjamaBench, Jais
-evals) also need Aymane to accept their terms on his own account; see
-`docs/fertility-audit.md` §2 and `data/README.md`.
-
 Checked 19 Dec 2026. Status of each: **proposed, awaiting Aymane**. Until
 Aymane decides, every source below stays out of the train pool
 (`quarantine` / `excluded`), per `data/PROVENANCE.md` rule 2.
@@ -241,6 +223,26 @@ Proposed: keep out of the train pool. Allowed for internal, undistributed
 tooling (dialect-ID / MSA-leakage filter development, lexicon checks). Small
 size makes the loss negligible.
 
+**D4. FineWeb-2 `ary_Arab` (ODC-By 1.0).** ODC-By covers the compilation
+only; page copyright and Common Crawl terms of use still apply.
+Proposed: allow in the train pool with attribution and provenance tags; do
+not redistribute raw text. This is the source of nearly the whole token
+budget in §5, so the project depends on this call.
+
+**D5. `atlasia/DODa-audio-dataset` (gated, MIT on card).** Its transcripts
+(Latin- and Arabic-script Darija + English) are the only authored Arabizi
+among the audited sources. The transcripts appear to come from DODa text,
+which D1 finds is CC BY-NC 4.0, so the card's MIT may not hold for them.
+Proposed: treat as `non_commercial` with D1 unless the authors confirm
+otherwise; Aymane would also have to accept the HF gate before any audit.
+
+**D6. `sawalni-ai/fw-darija` (gated, no licence stated).** Cannot inherit
+FineWeb-2's ODC-By. Proposed: exclude; it is a subset of D4's pool anyway.
+
+**D7. `projenix/Fineweb-Darija` (ODC-By).** Uploader provenance unknown;
+created the day before this audit. Proposed: cross-check only. Our own
+filter on D4 reaches the same documents (§3.2), so nothing is lost.
+
 **Gated sets (no licence call needed, Aymane must click "accept" on HF):**
 TerjamaBench (MIT, gated, eval-only), FLORES+ on HF (CC BY-SA 4.0, gated;
 card says "should not be used as training data"), Jais-2-8B-Chat
@@ -258,9 +260,9 @@ Darija-Wiki for Wikipedia).
 
 | Source | Words | Qwen3.5 (2.055) | Ministral 3 (2.044) | Gemma 4 (2.133) | Qwen3 (2.409) | Usable now? |
 |---|---|---|---|---|---|---|
-| FineWeb-2 `ary_Arab`, central (25.2M–29.0M words) | ~25–29M | ~52–60M | ~52–59M | ~54–62M | ~61–70M | Pending L1 |
-| FineWeb-2 `ary_Arab`, 95% CI (22.9M–36.1M words) | ~23–36M | ~47–74M | ~47–74M | ~49–77M | ~55–87M | Pending L1 |
-| Moroccan Wikipedia, Darija-labelled articles (Wiki fertility) | 0.84M | ~2.1M | ~2.1M | ~2.1M | ~2.3M | Pending L2 |
+| FineWeb-2 `ary_Arab`, central (25.2M–29.0M words) | ~25–29M | ~52–60M | ~52–59M | ~54–62M | ~61–70M | Pending D4 |
+| FineWeb-2 `ary_Arab`, 95% CI (22.9M–36.1M words) | ~23–36M | ~47–74M | ~47–74M | ~49–77M | ~55–87M | Pending D4 |
+| Moroccan Wikipedia, Darija-labelled articles (Wiki fertility) | 0.84M | ~2.1M | ~2.1M | ~2.1M | ~2.3M | Pending D2 |
 | projenix / fw-darija | — | not additive (subsets of FineWeb-2) | | | | — |
 
 Wiki fertilities: Qwen3.5 2.492, Ministral 2.445, Gemma 4 2.504, Qwen3 2.743.
@@ -284,7 +286,8 @@ Not counted, possible upside:
 Gaps this budget cannot fill:
 
 - **Arabizi**: effectively zero in the web pool (0.02% of docs). Needs DODa
-  transcripts (L5), authored data, or a separate Latin-script mining pass.
+  transcripts (D5, likely non-commercial), authored data, or a separate
+  Latin-script mining pass.
 - **French code-switch**: present in ~2% of Darija docs only.
 - Earlier `stats.json` token ranges (36.9M–66.9M) used the 1.274 factor,
   which the fertility audit did not reproduce; the table above supersedes
