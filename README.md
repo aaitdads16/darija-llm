@@ -2,7 +2,7 @@
 
 Long-horizon research project to build the best open LLM for **Moroccan Darija** — Arabic script, Arabizi (Latin script), and French–Darija code-switching — measured honestly against frontier and open baselines.
 
-**Status: Phase 0 (research & design), started 19 Dec 2026. No model trained yet. No performance claims.**
+**Status: Phase 1 (eval harness + baselines), started 19 Dec 2026. No model trained yet. No performance claims. Eval seed items are drafts pending native-speaker review.**
 
 ## Why
 - Darija is used daily by 91.9% of Morocco's population (2024 census, as reported), yet no Darija foundation model trained from scratch at LLM scale exists; every credible Darija LLM is an adaptation of Gemma/Qwen (see `docs/landscape.md`).
@@ -21,6 +21,11 @@ Long-horizon research project to build the best open LLM for **Moroccan Darija**
 - `docs/strategy.md` — path, base-model shortlist, data recipe, compute plan
 - `docs/eval-plan.md` — evaluation suite design
 - `docs/novel-angles.md` — testable hypotheses / potential discoveries
+- `docs/data-program.md` — frontier-style data program mapped to Darija reality + lawful collection design
+- `docs/data-audit-v0.md` — measured MSA leakage / clean-token budget
+- `docs/fertility-audit.md` — tokenizer fertility table with CIs
+- `docs/eval-v0.md`, `eval/` — eval suite spec, draft seed items, annotation protocol
+- `docs/probe-plan.md`, `notebooks/kaggle_probe.ipynb` — base-model probe, ready to run
 - `data/README.md` — dataset licence table
 - `ROADMAP.md` — phases and gates
 - `experiments/` — experiment log template

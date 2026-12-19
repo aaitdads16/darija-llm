@@ -21,7 +21,7 @@ Pick by Darija probe (perplexity + generation authenticity on human-written Dari
 ## Method ladder (escalate only on ablation evidence)
 1. **LoRA SFT baseline** (multiple ranks incl. high-rank ~256 like Atlas-Chat). Proven Darija route, cheap, less forgetting (Biderman et al. 2024: LoRA learns less, forgets less).
 2. **High-rank / full SFT** if LoRA underfits register fidelity.
-3. **Continued pretraining pilot** on modest high-quality native Darija/Arabizi/code-switch mixture + replay (FR/MSA/EN/math/code/safety) before any large synthetic corpus. NileChat proves CPT route at 98.57B words — not our budget; tens of millions of quality tokens first.
+3. **Continued pretraining pilot** on modest high-quality native Darija/Arabizi/code-switch mixture + replay (FR/MSA/EN/math/code/safety) before any large synthetic corpus. NileChat proves CPT route at 98.57B words — not our budget; Tier B 100M-token mixture (docs/data-program.md §8.1), native-anchored, synthetic capped ≤ native share.
 4. **Tokenizer surgery pilot** separately: R-BPE-style reuse vs vocab extension (ALLaM averaged-embedding init) vs no-change control, identical compute, downstream metrics — fertility alone never promotes.
 
 ## Data recipe — rawest material a top lab would start from
@@ -33,3 +33,6 @@ Pick by Darija probe (perplexity + generation authenticity on human-written Dari
 
 ## Collaboration loop
 ChatGPT as research critic on each design question (deeper-version prompt: what would a top professional do / rawest material / methods+tools / external proof), Muse executes and verifies. Decisions dated in experiments log.
+
+## Data program (19 Dec 2026)
+Full program: `docs/data-program.md`. Headline: clean native Darija ≈30–100M tokens (audit v0: FineWeb-2 ary is 1.94% Darija-dominant docs → ~37–67M tokens); billions exist only as a capped synthetic/translated/replay mixture. Teacher terms (OpenAI 20 Nov 2026, Anthropic 12 Nov 2026, Google 23 Mar 2026 — re-verify) bar training on frontier outputs incl. labels/selection: open Apache teachers only; ChatGPT/Claude critique loop must stay out of training data and data selection (provenance-separated).

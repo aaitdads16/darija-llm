@@ -9,7 +9,37 @@ gitignored `data/raw/audit-v0/` — no bulk corpus is committed.
 
 ## Headline findings
 
-<!-- NUMBERS -->
+1. **FineWeb-2 `ary_Arab` is ~84% MSA by document.** In a 30,000-doc
+   row-group-stratified sample: Darija-dominant **1.94%** of docs
+   (95% cluster-bootstrap CI 1.72–2.23) and **3.44%** of words
+   (CI 2.72–4.28); MSA-dominant 83.86% docs / 75.61% words; mixed 0.55%;
+   low-signal 13.65% (mostly simple MSA news — see §3). The GlotLID `ary`
+   label is not usable as a Darija label without a dialect filter.
+2. **Clean native Darija budget ≈ 25–29M words** extrapolated to the full
+   2.37M-doc train split (~46k Darija-dominant docs), i.e. **~37–67M
+   tokens** depending on tokenizer (1.274–2.307 tok/word). This confirms
+   the Phase 0 claim of 30–75M tokens, now with a measured denominator —
+   and the word count, not the token count, is the solid number.
+3. **Independent convergence:** `projenix/Fineweb-Darija` (ODC-By, published
+   18 Dec 2026) selected 46,534 docs / 29.5M words with a different lexicon
+   filter; our filter labels 85.2% of a 5k subsample of their selection
+   Darija-dominant. Two heuristics agree on scale; neither is validated
+   against native-speaker labels yet.
+4. **Filter validation:** 0/5,000 Darija false positives on the `arb_Arab`
+   MSA control; Moroccan Wikipedia recall 52% of articles / 74% of words
+   overall, **97.6% for 200–500-word articles** (stubs fail on density).
+5. **Arabizi and FR code-switching are absent from this corpus:**
+   Arabic script = 99.41% of tokens; Arabizi-present docs 0.02%;
+   FR code-switch docs 0.47% (2.06% among Darija-dominant). Phase 2 must
+   *construct* Arabizi/code-switch data; it cannot mine it from FineWeb-2.
+6. **Dedup is already done upstream:** 0 exact duplicates and 0 verified
+   near-duplicates (Jaccard ≥0.8) in sample; FineWeb-2 removed on average
+   2.17 duplicate docs per kept doc (`minhash_cluster_size` mean 3.17).
+7. **Licence blockers are decisions, not discoveries:** PADIC (GPLv3),
+   Wikipedia (CC BY-SA), DODa (MIT vs CC BY-NC conflict + gated audio),
+   fw-darija (gated, no licence). See §4 — five decisions for Aymane.
+   Nothing NC/gated/unclear was downloaded into any pool.
+
 
 ## 1. Sources inspected (exact ids, revisions, licences — checked 19 Dec 2026)
 
@@ -43,7 +73,7 @@ Corrections to Phase 0 (`data/README.md`, `docs/landscape.md`):
 `src/data_audit/lexicon.py` — transparent seed lexicon, not a trained
 classifier and not ground truth.
 
-- 203 Darija markers / 89 MSA markers after normalisation folding
+- 187 Darija markers / 89 MSA markers after normalisation folding
   (interrogatives واش/شنو/كيفاش, dyal-possession, كاين existential,
   غادي future, ماشي negation, pronouns/demonstratives, common verb forms;
   MSA: الذي/هذا/هل/سوف/ليس/لقد + formal connectors). Sources: Caubet 1993,
@@ -79,15 +109,178 @@ classifier and not ground truth.
 
 ## 3. Results
 
-<!-- RESULTS -->
+### 3.1 MSA leakage in FineWeb-2 `ary_Arab` (n=30,000 docs, 9.30M words)
+
+| Class | Docs | Doc % | Words | Word % | Mean words/doc |
+|---|---:|---:|---:|---:|---:|
+| Darija-dominant | 583 | 1.94 | 319,861 | 3.44 | 549 |
+| MSA-dominant | 25,157 | 83.86 | 7,034,287 | 75.61 | 280 |
+| Mixed | 166 | 0.55 | 38,519 | 0.41 | 232 |
+| Low-signal | 4,094 | 13.65 | 1,910,763 | 20.54 | 467 |
+| Short (<25 Arabic tokens) | 0 | 0.00 | — | — | — |
+
+95% cluster-bootstrap CIs (30 row groups, 1,000 reps): Darija doc share
+1.72–2.23%, word share 2.72–4.28%; MSA doc share 83.15–84.52%, word share
+70.48–80.62%. Word-share CIs are wide because a few very long documents
+dominate word counts (Darija docs: median 167 words, mean 549, p99 10,884,
+max 13,653; all docs: median 176, mean 310, p99 3,144, max 17,423).
+
+Threshold sensitivity (Darija density threshold × dominance ratio):
+Darija doc share ranges **1.56–2.31%** across the full grid
+(`stats.json:sensitivity_grid`); at ratio 1.5, thresholds 1.0/1.5/2.0/3.0/
+4.0 per 100 give 2.00/1.98/1.94/1.81/1.67% of docs but 369k/364k/320k/
+186k/147k sample words — stricter thresholds mostly drop *long*
+borderline documents, which is where precision is bought.
+
+Eyeball check (excerpts in `examples.jsonl`): Darija-labelled docs are
+often Moroccan news/forum pages with Darija headlines, quotes or comments
+around MSA body text — "Darija-dominant by function-word density", not
+pure spoken Darija. Low-signal docs are mostly plain MSA news with few
+formal markers. **Precision against native judgement is unmeasured**;
+Phase 2 needs a hand-labelled stratified sample before this filter
+selects training data.
+
+Useful side-signal: GlotLID `language_score` (the `ary` classifier
+confidence) averages 0.95 on Darija-labelled docs vs 0.72 on MSA-labelled
+(median overall 0.73). It is a candidate pre-filter feature, not a
+separator on its own.
+
+Domains: 5,757 unique in sample; top-10 domains = 12.52% of docs;
+`.ma` = 18.77%. Darija docs concentrate: goud.ma (147/583) and
+kifache.com (41/583) supply ~32% of Darija-labelled docs — a register/
+domain skew to cap per-domain in Phase 2. Dump years span 2017–2024
+(largest: 2021, 2023, 2019).
+
+### 3.2 Controls
+
+| Sample | n | Darija | MSA | Mixed | Low-signal | Short |
+|---|---:|---:|---:|---:|---:|---:|
+| FineWeb-2 `arb_Arab` (MSA control) | 5,000 | **0.00%** | 91.52% | 0.00% | 8.48% | 0% |
+| projenix selection (their Darija docs) | 5,000 | 85.20% | 2.66% | 5.08% | 7.06% | 0% |
+| Moroccan Wikipedia 20231101.ary | 8,087 | 52.06% | 0.06% | 0.00% | 45.57% | 2.31% |
+
+Wikipedia recall by article length: 14.3% (<50 words), 36.2% (50–100),
+67.1% (100–200), **97.6% (200–500)**, 96.4% (>500). Wiki orthography
+(fused ف/د prefixes, تي- verb prefix, لمغريب) is partly invisible to a
+web-Darija lexicon; stubs are the failure mode, not long articles.
+
+### 3.3 Script mixture and code-switching (ary sample)
+
+- Mean Arabic token share 99.41%, Latin 0.59%; Latin-dominant docs 0.00%;
+  docs with ≥5 Latin tokens 7.31% (mostly names/URLs/boilerplate:
+  Latin token classes FR 4,753 / EN 4,495 / Arabizi 85 / other 41,658).
+- FR code-switch docs (≥3 FR stopwords and ≥2% of tokens, ≥25 Arabic
+  tokens): **0.47%** overall, 2.06% among Darija-dominant, 0.40% among
+  MSA. EN code-switch: 0.63%. Arabizi-present (≥3 Arabizi markers): 0.02%.
+- These are lower bounds (stopword heuristics), but the conclusion is not
+  marginal: **this corpus cannot supply Arabizi or code-switch training
+  data.** Construction (transliteration pairs, native-reviewed synthetic
+  switching) is the only route, per strategy.md.
+
+### 3.4 Dedup
+
+Exact normalised-text duplicates in sample: **0**. MinHash(32) LSH over
+word 5-gram shingles (8,000-doc systematic subsample): 21 candidate pairs,
+**0 verified** at Jaccard ≥0.8. Upstream, FineWeb-2 already deduplicated
+globally per language: `minhash_cluster_size` mean 3.17, 53.92% of kept
+docs had ≥1 duplicate removed, 5.52% had ≥10, max 377. Residual dedup
+work in Phase 2 is cross-source (FineWeb vs Wiki vs synthetic), not
+within FineWeb-2. Wikipedia exact-duplicate rate: 0.45%.
+
+### 3.5 Extrapolation to full `ary_Arab` train (2,365,405 docs)
+
+- Darija-dominant docs: 1.94% → **~46,000 docs** (projenix actually
+  selected 46,534 — agreement within 1.2%).
+- Darija words: **29.0M** via word share × card words (843.5M), or
+  **25.2M** via doc share × sample mean Darija doc length. The gap is
+  word-counter + long-tail uncertainty; quote **25–29M words**.
+- Tokens (estimate only): 37M @1.274 tok/word, 49M @1.7, 67M @2.307
+  (word-share basis). Phase 0's 30–75M-token claim stands.
+- High-precision core (density ≥3/100): ~58% of the Darija words
+  → roughly **15–17M words**, before domain caps and human spot-checks.
+- Mixed + low-signal docs (14.2% of docs, 21% of words) contain
+  additional Darija fragments; sentence-level mining could recover some,
+  at unknown precision. Not counted in the budget.
+
 
 ## 4. Licence decisions needed from Aymane
 
-<!-- DECISIONS -->
+Each decision is recorded in provenance records via `licence_decision`
+(see `data/PROVENANCE.md`). Default until decided: quarantine/eval-only.
+
+- **D1 — PADIC (GPLv3).** 6,400 parallel sentences/variety; Moroccan
+  (Casablanca/Rabat) added after the 2015 paper (~37k words/variety in the
+  paper's table — negligible token volume, value is parallel quality).
+  GPLv3 copyleft clearly covers redistributing the corpus; whether it
+  reaches model weights trained on it is legally unsettled. Options:
+  (a) eval/dev only [recommended until a legal view exists],
+  (b) train + GPL-aware release, (c) exclude entirely. Cost of (a) is
+  near zero at this size.
+- **D2 — Moroccan Wikipedia (CC BY-SA).** Card says CC BY-SA 3.0 + GFDL;
+  site text is CC BY-SA 4.0. 20231101 dump: 8,087 articles, 1.14M words
+  (~1.5–2.6M tokens). Live site (19 Dec 2026): 21,280 articles, 5.35M
+  article words — a fresh dump roughly quintuples it. Share-alike binds
+  redistribution of the text/derivative databases; weights are grey.
+  Options: (a) include as a labelled `formal_darija_wiki` slice with
+  attribution + SA noted on the data card [recommended if the release
+  data card can carry per-slice licences], (b) quarantine. Do **not** use
+  the atlasia repack (gated; card claims CC BY 4.0, inconsistent with
+  Wikipedia's SA terms) — take the Wikimedia dump directly.
+- **D3 — DODa licence conflict.** DODa text: paper says MIT
+  (Outchakoucht & Es-Samaali 2021), project site says CC BY-NC 4.0.
+  Treat as **NC until clarified in writing** — do not train on it.
+  DODa-audio: card states MIT but access is gated (12,743 clips;
+  Arabic + Latin transcripts + English — exactly the Arabizi pairing we
+  lack). Action: request access, re-verify terms on grant, and ask the
+  maintainers to resolve the text licence conflict. Metadata only until
+  then.
+- **D4 — sawalni-ai/fw-darija.** Gated, **no licence stated** (37,352
+  docs). Cannot inherit ODC-By by assumption. Options: (a) exclude
+  [recommended — our own/projenix filtering supersedes it], (b) contact
+  authors for licence + access.
+- **D5 — projenix/Fineweb-Darija as a source.** ODC-By, filter code and
+  report published, created 18 Dec 2026 by an unknown uploader.
+  Options: (a) reproduce the selection ourselves from FineWeb-2 at a
+  pinned revision [recommended — clean provenance, same scale, our
+  filter + human spot-check], (b) use projenix as-is with attribution.
+  Either way it is the same underlying Common Crawl text; do not count
+  both in any budget.
+
 
 ## 5. Realistic clean-token budget for Phase 2/3
 
-<!-- BUDGET -->
+Licence-clean, native, Arabic-script Darija available today:
+
+| Slice | Words | Tokens (est. 1.274–2.307/w) | Status |
+|---|---:|---:|---|
+| FineWeb-2 ary, Darija-dominant (default filter) | 25–29M | 37–67M | ODC-By, ready to build |
+| — high-precision core (density ≥3/100) | ~15–17M | ~19–39M | subset of above |
+| Moroccan Wikipedia 20231101 | 1.14M | 1.5–2.6M | CC BY-SA, decision D2 |
+| Moroccan Wikipedia fresh dump (live size) | ~5.35M | ~6.8–12.3M | CC BY-SA, decision D2 |
+| PADIC Moroccan | ~0.04M | ~0.05–0.09M | GPLv3, decision D1 |
+| DODa-audio transcripts | unknown (12,743 short clips) | unknown | gated MIT, decision D3 |
+| Arabizi / FR code-switch from mined sources | ~0 | ~0 | must construct |
+
+Planning read for Phase 2/3:
+
+- **SFT (Phase 3)** is not token-bound by this corpus; instruction data
+  quality/diversity binds first. The web corpus's role is
+  native-grounded synthetic generation + register anchoring.
+- **CPT pilot (Phase 4):** one epoch over the full clean Darija slice is
+  37–67M tokens — inside one week of Kaggle quota at strategy.md's
+  28–130M tok/week planning bounds, before replay mixture. That is
+  enough for a pilot with replay, not enough for CPT at NileChat scale;
+  multi-epoch + synthetic expansion decisions need the Phase 3 ablation
+  evidence first.
+- Do not budget fw-darija, Atlaset, or any NC/gated source. Do not
+  double-count projenix + our own FineWeb-2 selection (same text).
+- Biggest data risks, in order: (1) register purity of the
+  Darija-dominant slice (news-with-Darija vs spoken Darija),
+  (2) domain concentration (goud.ma/kifache ≈32% of Darija docs),
+  (3) Arabizi/code-switch absence, (4) regional coverage unknown
+  (web data carries no region labels; Hassaniya/Souss/Shamali presence
+  is unmeasured).
+
 
 ## 6. Limitations
 

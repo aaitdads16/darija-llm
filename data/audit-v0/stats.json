@@ -942,6 +942,28 @@
    }
   },
   "dedup_exact_pct": 0.45,
+  "darija_recall_by_length": {
+   "0-50": {
+    "articles": 1415,
+    "darija_pct": 14.28
+   },
+   "50-100": {
+    "articles": 2630,
+    "darija_pct": 36.2
+   },
+   "100-200": {
+    "articles": 2906,
+    "darija_pct": 67.1
+   },
+   "200-500": {
+    "articles": 915,
+    "darija_pct": 97.6
+   },
+   "500-1000000000": {
+    "articles": 221,
+    "darija_pct": 96.38
+   }
+  },
   "est_tokens_range": {
    "darija_tokenizer_1.274": 1454915,
    "mid_1.7": 1941410,
