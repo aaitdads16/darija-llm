@@ -22,11 +22,14 @@ Darija, because the raw material does not exist.**
   deliberate mixture with upsampling of scarce high-quality sources → small,
   expensive human SFT/preference data on top.
 - For Darija the raw pool itself is the binding constraint. FineWeb-2's
-  `ary_Arab` headline is 6,111,598 documents / 1,737,061,304 words, but dialect
-  filtering collapses it: one filtered derivative keeps 46,534 documents /
-  29.5M words as Darija (2.0% of documents in the file examined), with 74.7%
-  classified MSA and 23.4% mixed/undecided; another keeps 37,352 documents /
-  ~75.3M tokens (see `landscape.md`, `../data/README.md`, checked 19 Dec 2026).
+  `ary_Arab` train split is 2,365,405 documents / 843,523,994 words (audited
+  in `data-audit-v0.md`; an earlier 6.1M-doc figure presumably folded in the
+  `ary_Arab_removed` filter rejects), but dialect filtering collapses it: our
+  audit labels 1.94% of documents Darija and 83.9% MSA, i.e. ~46k documents /
+  ~25–29M words; an independent filtered derivative keeps 46,534 documents /
+  29.5M words; another keeps 37,352 documents / ~75.3M tokens (gated, no
+  licence stated) (see `data-audit-v0.md`, `landscape.md`,
+  `../data/README.md`, checked 19 Dec 2026).
   **Realistic clean native Darija today: order 30–100M tokens, not billions.**
   Section 2 shows the arithmetic source by source.
 - Therefore the program is: (a) squeeze the native pool properly (sentence-level
@@ -134,7 +137,7 @@ not re-litigated, here.
 
 | Source | Raw size (sourced) | Script | Licence / ToS | Usable native-Darija fraction **[estimate]** + reasoning |
 |---|---|---|---|---|
-| FineWeb-2 `ary_Arab` (96 CC snapshots, 2013–Apr 2024) | 6,111,598 docs / 1,737,061,304 words / 5.79 GB | Arabic | ODC-By 1.0 + Common Crawl terms; dataset licence grants no rights in the underlying pages | Dialect-filtered derivatives keep 37–47k docs; 29.5M words classified Darija in the 2.37M-doc file examined (2.0% of docs, ~4% of words); 74.7% MSA, 23.4% mixed. Scaling that file's proportions to the full subset suggests ~30–80M native words before quality filtering **[estimate]**. Sentence-level extraction from the mixed bucket (276M words in that file) could add perhaps +30–100% more native sentences **[estimate]** — the main upside. After quality/PII/dedup: **~30–75M tokens** is the defensible planning range (consistent with fw-darija's 75.3M tokens) |
+| FineWeb-2 `ary_Arab` (96 CC snapshots, 2013–Apr 2024) | 2,365,405 docs / 843,523,994 words / 2.87 GB parquet (train split, audited in `data-audit-v0.md`; the earlier 6.1M-doc / 1.74B-word figure presumably included the `ary_Arab_removed` filter rejects) | Arabic | ODC-By 1.0 + Common Crawl terms; dataset licence grants no rights in the underlying pages | Our audit (30k-doc cluster sample): 1.94% of docs Darija (95% CI 1.72–2.23%), 3.44% of words, 83.9% MSA, 0.55% mixed, 13.7% low-signal → ~46k docs / ~23–36M native words before quality filtering **[estimate]**; projenix's independent filter keeps 46,534 docs / 29.5M words. At measured Qwen3.5/Ministral fertility (~2.05 tokens/word) that is **~47–74M tokens, central ~52–60M**, before quality/PII filtering. Sentence-level extraction from the mixed and low-signal buckets is the main upside, yield unmeasured. **~30–75M tokens** remains the planning range |
 | Common Crawl direct (`ary` mining beyond FineWeb-2) | Arabic (`ara`, all varieties) ≈0.67–0.69% of crawl pages (CLD2, 2026 snapshots); CLD2 has no reliable Darija class | Arabic + Latin | CC terms of use; respect robots/opt-outs; page copyright unchanged | FineWeb-2 already mined ~96 snapshots with GlotLID. Newer snapshots + Arabizi mining (Latin-script Darija currently mislabelled as French/English/`ary_Latn` — **unverified, needs a measurement pass**) might add low tens of percent, not multiples **[estimate]**. Anyone promising 10× from "just crawl more" must show the dialect-filter survival rate |
 | OSCAR (to 23.01) / CulturaX (mC4+OSCAR) / MADLAD-400 / HPLT 2.0 | CulturaX Arabic: 74.0M docs / 69.4B tokens; MADLAD-400: 419 languages, 2.8T clean tokens total; HPLT 2.0 Arabic (`ara_Arab`): 82.7M docs / 48.1B words | Arabic (no Darija split in CulturaX/HPLT; MADLAD has document-level LangID over 419 languages) | OSCAR CC0 covers packaging/metadata only, not text; CulturaX follows mC4/OSCAR terms, gated; MADLAD ODC-By (card also says CC-BY-4.0 — resolve before use); HPLT CC0 packaging | These are the *same Common Crawl/Internet Archive pool* re-filtered. AraMix (2025) merged seven Arabic corpora: 442B input tokens → 178B after MinHash dedup, i.e. ~60% cross-corpus redundancy. Incremental *unique* Darija beyond FineWeb-2: plausibly +20–50% after cross-dedup **[estimate]**, at real engineering cost. Worth one mining pass with our dialect classifier over `ara` subsets; not a volume solution |
 | Moroccan Wikipedia (`ary`) | ~21k articles (Wikimedia list, late 2026; 10.5k in Apr 2025); a 2024 extraction of 6,754 articles = 1.15M tokens | Arabic | CC BY-SA (attribution + share-alike on the text) | ~3–5M tokens at current size **[estimate by scaling]**, formal/encyclopedic register, substantial bot/template content documented in the literature. Usable as labelled formal-register native text + seed positives; **not** conversational Darija. Share-alike obligations must be tracked in the licence ledger |
@@ -783,8 +786,9 @@ https://arxiv.org/pdf/2406.11794); Dubey et al. 2024 (Llama 3,
 arXiv:2407.21783); Shumailov et al. 2024 (model collapse, *Nature* 631:755–759,
 doi:10.1038/s41586-024-07566-y); Penedo et al. 2025 (FineWeb-2,
 arXiv:2506.20920).
-Darija raw material: FineWeb-2 card (`ary_Arab` 6,111,598 docs /
-1,737,061,304 words; https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/blob/49f919513daddad9c043f6edcebe79eb6f9149b6/README.md);
+Darija raw material: FineWeb-2 card (`ary_Arab` train 2,365,405 docs /
+843,523,994 words at revision af9c13333eb981300149d5ca60a8e9d659b276b9,
+audited in `data-audit-v0.md`; https://huggingface.co/datasets/HuggingFaceFW/fineweb-2);
 projenix/Fineweb-Darija card (46,534 docs / 29.5M words Darija of 2.37M-doc
 file; https://huggingface.co/datasets/projenix/Fineweb-Darija); AraMix 2025
 (442B→178B tokens after dedup; https://arxiv.org/html/2512.18834v1);
