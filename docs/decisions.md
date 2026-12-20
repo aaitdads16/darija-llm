@@ -8,6 +8,30 @@ defaults from `docs/data-audit-v0.md` §4, accepted by the owner
 advice; licence positions flagged as unsettled/grey in the audit remain
 so until a legal view or written clarification exists.
 
+## 19 Dec 2026 (later, 22:12 UTC) — D3 revised: DODa text approved for training
+
+Supersedes the D3 entry below. Aymane chose this option himself on the
+licence decision card ("Also use DODa").
+
+- **New evidence:** the conflict is resolved. The repo's current `LICENSE`
+  file (github.com/darija-open-dataset/dataset, checked 19 Dec 2026) is
+  *Creative Commons Attribution-NonCommercial 4.0*; the README says
+  commercial use needs the authors' permission. DODa text is NC, not MIT.
+- **Decision:** DODa text **is approved for training**
+  (`licence_status: non_commercial`, `licence_decision: approved_train`,
+  decided_by Aymane, 2026-12-19).
+- **Consequence:** any model trained on DODa is released for
+  **non-commercial use only**. Attribution to Outchakoucht & Es-Samaali
+  (arXiv 2103.09687, 2405.13016). Keep DODa rows separable by
+  `source.dataset_id` so a commercial-clean variant can be retrained
+  without them. DODa-500K is ~90% synthetic (452K of 500K rows): tag those
+  `synthetic`, prefer the ~48K human rows.
+- **Unchanged:** DODa-audio stays gated/quarantined until access is
+  granted and terms re-verified. The clarification email below is now
+  optional (only useful to ask for commercial permission); still not sent.
+- **Revisit trigger:** a decision to release commercially, which requires
+  dropping DODa or written commercial permission from the authors.
+
 ## 19 Dec 2026 — Licence decisions D1–D5 (data audit v0 §4)
 
 ### D1 — PADIC (GPLv3): eval/dev only
@@ -64,7 +88,7 @@ so until a legal view or written clarification exists.
   project will not accept; or a fresh dump's terms differ from those
   audited. Re-check terms at dump pin time.
 
-### D3 — DODa licence conflict: treat as non-commercial, request clarification
+### D3 — DODa licence conflict: treat as non-commercial, request clarification (SUPERSEDED for DODa text, see revised D3 above)
 
 - **Decision:** Treat DODa text as **CC BY-NC 4.0 (non-commercial) until
   clarified in writing** — do not train on it. DODa-audio

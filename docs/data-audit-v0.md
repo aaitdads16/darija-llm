@@ -36,7 +36,7 @@ gitignored `data/raw/audit-v0/` — no bulk corpus is committed.
    near-duplicates (Jaccard ≥0.8) in sample; FineWeb-2 removed on average
    2.17 duplicate docs per kept doc (`minhash_cluster_size` mean 3.17).
 7. **Licence blockers are decisions, not discoveries:** PADIC (GPLv3),
-   Wikipedia (CC BY-SA), DODa (MIT vs CC BY-NC conflict + gated audio),
+   Wikipedia (CC BY-SA), DODa (CC BY-NC per its LICENSE file; approved for training, so releases are non-commercial),
    fw-darija (gated, no licence). See §4 — five decisions for Aymane.
    Nothing NC/gated/unclear was downloaded into any pool.
 
@@ -226,7 +226,10 @@ Each decision is recorded in provenance records via `licence_decision`
   data card can carry per-slice licences], (b) quarantine. Do **not** use
   the atlasia repack (gated; card claims CC BY 4.0, inconsistent with
   Wikipedia's SA terms) — take the Wikimedia dump directly.
-- **D3 — DODa licence conflict.** DODa text: paper says MIT
+- **D3 — DODa. REVISED 19 Dec 2026: DODa text approved for training;
+  releases become non-commercial** (see `docs/decisions.md`). The repo's
+  current `LICENSE` file is CC BY-NC 4.0, which settles the conflict
+  below. Original audit text follows. DODa text: paper says MIT
   (Outchakoucht & Es-Samaali 2021), project site says CC BY-NC 4.0.
   Treat as **NC until clarified in writing** — do not train on it.
   DODa-audio: card states MIT but access is gated (12,743 clips;

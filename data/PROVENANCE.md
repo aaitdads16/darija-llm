@@ -9,12 +9,15 @@ any pool without a valid record.** Validate with
 ## Hard rules encoded in the schema
 
 1. `pool: "train"` requires `licence_status` ∈ {`verified_permissive`,
-   `share_alike`, `copyleft`} **and** `eval_contamination.checked = true`
+   `share_alike`, `copyleft`, `non_commercial`} **and** `eval_contamination.checked = true`
    with `overlap = false`.
-2. Share-alike / copyleft / conflicting licences in the train pool require a
-   dated `licence_decision` (who decided, when, what). No silent inclusion.
-3. NC / gated / unclear sources can only be `eval_only`, `quarantine`, or
-   `excluded` — never `train`. (Schema enforces via rule 1.)
+2. Share-alike / copyleft / non-commercial licences in the train pool require
+   a dated `licence_decision` with `decision: "approved_train"`. No silent
+   inclusion. Approved so far (Aymane, 2026-12-19): Moroccan Wikipedia,
+   DODa text. Any `non_commercial` row in training makes the release
+   non-commercial.
+3. Gated / unclear / conflicting / eval-only-terms sources can only be
+   `eval_only`, `quarantine`, or `excluded` — never `train`.
 4. Synthetic / native-grounded-synthetic examples require `teacher_model`
    (name + terms checked date). Translationese and teacher terms are
    first-class risks (docs/strategy.md), so they are first-class fields.
@@ -74,7 +77,7 @@ contamination check):
 }
 ```
 
-Quarantined share-alike doc (Moroccan Wikipedia — decision pending):
+Share-alike doc (Moroccan Wikipedia — approved for training 2026-12-19):
 
 ```json
 {
@@ -85,7 +88,7 @@ Quarantined share-alike doc (Moroccan Wikipedia — decision pending):
              "retrieved": "2026-12-19"},
   "licence": "CC-BY-SA-3.0+GFDL (card) / CC-BY-SA-4.0 (site text)",
   "licence_status": "share_alike",
-  "licence_decision": {"decision": "pending", "decided_by": "Aymane",
+  "licence_decision": {"decision": "approved_train", "decided_by": "Aymane",
                        "date": "2026-12-19",
                        "note": "see docs/data-audit-v0.md decision D2"},
   "origin_type": "native", "script": "arab", "language": "ary",

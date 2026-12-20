@@ -25,7 +25,7 @@ Pick by Darija probe (perplexity + generation authenticity on human-written Dari
 4. **Tokenizer surgery pilot** separately: R-BPE-style reuse vs vocab extension (ALLaM averaged-embedding init) vs no-change control, identical compute, downstream metrics — fertility alone never promotes.
 
 ## Data recipe — rawest material a top lab would start from
-1. **Native text first**: filtered FineWeb-2 Darija (ODC-By), Moroccan Wikipedia (formal register — label it), DODa lexicon (licence conflict to resolve), PADIC (GPL — decide), social corpora only where licence resolves.
+1. **Native text first**: filtered FineWeb-2 Darija (ODC-By), Moroccan Wikipedia (formal register — label it), DODa (CC BY-NC; approved for training 19 Dec 2026, so releases are non-commercial), PADIC (GPL — decide), social corpora only where licence resolves.
 2. **Native-grounded synthetic** (Atlas-Chat/AryWiki pattern): generate QA/continuation/rephrasing *from* native Darija text, not translated English instructions as core. Translation for coverage only.
 3. **Arabizi + code-switch construction**: transliteration pairs (TerjamaBench-style, human-reviewed), synthetic code-switch at plausible switch points with native review — never random word substitution.
 4. **Filters**: MSA-leakage lexicon/classifier filter, dialect-authenticity spot-checks by native speakers, dedup, provenance tags.
