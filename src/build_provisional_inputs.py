@@ -1,4 +1,4 @@
-"""Build the PROVISIONAL input set for the Qwen3.5-4B pilot probe (EXP-20261219-02).
+"""Build the PROVISIONAL input set for the Qwen3.5-4B pilot probe (EXP-20261219-04).
 
 PROVISIONAL = pipeline validation only. Nothing produced from these inputs is
 eval evidence, and no number from the pilot goes into a baseline table.
@@ -108,7 +108,7 @@ def main():
     manifest = {
         "name": "darija-provisional-v0",
         "status": "PROVISIONAL - pipeline validation only, NOT eval evidence",
-        "experiment": "EXP-20261219-02",
+        "experiment": "EXP-20261219-04",
         "seed": SEED,
         "built_from": {
             "eval/items/seed_v0.jsonl": sha256(SEED_ITEMS),
