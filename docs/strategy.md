@@ -25,7 +25,7 @@ Pick by Darija probe (perplexity + generation authenticity on human-written Dari
 4. **Tokenizer surgery pilot** separately: R-BPE-style reuse vs vocab extension (ALLaM averaged-embedding init) vs no-change control, identical compute, downstream metrics — fertility alone never promotes.
 
 ## Data recipe — rawest material a top lab would start from
-1. **Native text first**: filtered FineWeb-2 Darija (ODC-By), Moroccan Wikipedia (formal register — label it), DODa lexicon (licence conflict to resolve), PADIC (GPL — decide), social corpora only where licence resolves.
+1. **Native text first**: filtered FineWeb-2 Darija (ODC-By), Moroccan Wikipedia (formal register — label it), DODa (CC BY-NC; approved for training 19 Dec 2026, so releases are non-commercial), PADIC (GPL — decide), social corpora only where licence resolves.
 2. **Native-grounded synthetic** (Atlas-Chat/AryWiki pattern): generate QA/continuation/rephrasing *from* native Darija text, not translated English instructions as core. Translation for coverage only.
 3. **Arabizi + code-switch construction**: transliteration pairs (TerjamaBench-style, human-reviewed), synthetic code-switch at plausible switch points with native review — never random word substitution.
 4. **Filters**: MSA-leakage lexicon/classifier filter, dialect-authenticity spot-checks by native speakers, dedup, provenance tags.
@@ -35,4 +35,4 @@ Pick by Darija probe (perplexity + generation authenticity on human-written Dari
 ChatGPT as research critic on each design question (deeper-version prompt: what would a top professional do / rawest material / methods+tools / external proof), Muse executes and verifies. Decisions dated in experiments log.
 
 ## Data program (19 Dec 2026)
-Full program: `docs/data-program.md`. Headline: clean native Darija ≈30–100M tokens (audit v0: FineWeb-2 ary is 1.94% Darija-dominant docs → ~52–70M tokens at measured fertility); billions exist only as a capped synthetic/translated/replay mixture. Teacher terms (OpenAI 20 Nov 2026, Anthropic 12 Nov 2026, Google 23 Mar 2026 — re-verify) bar training on frontier outputs incl. labels/selection: open Apache teachers only; ChatGPT/Claude critique loop must stay out of training data and data selection (provenance-separated).
+Full program: `docs/data-program.md`. Headline: clean native Darija ≈30–100M tokens (audit v0: FineWeb-2 ary is 1.94% Darija-dominant docs → ~37–67M tokens); billions exist only as a capped synthetic/translated/replay mixture. Teacher terms (OpenAI 20 Nov 2026, Anthropic 12 Nov 2026, Google 23 Mar 2026 — re-verify) bar training on frontier outputs incl. labels/selection: open Apache teachers only; ChatGPT/Claude critique loop must stay out of training data and data selection (provenance-separated).

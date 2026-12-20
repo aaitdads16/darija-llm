@@ -1,0 +1,169 @@
+{
+  "built": "2026-12-19",
+  "seed": 20261219,
+  "builder": "eval/probe-texts/build_probe_texts.py",
+  "inputs": {
+    "docs/fertility-results/samples.jsonl": "59fe7b1bf4423c33db9bab5dface37264e823ec16d4a89033a3fb78938fd646e",
+    "docs/fertility-results/provenance.json": "116b7ae343b87e83c1cf577fed6e46a3907329062403d990c3f4aad05bc6f276",
+    "eval/items/seed_v0.jsonl": "c229c9e8dfc9a5f0470412b2a0b338025348a418b6fe7df97d96067238a5500c"
+  },
+  "outputs": {
+    "ppl_text.jsonl": {
+      "sha256": "91049bb53db34b6a1b4be3e8cb63b74feae8432ff60917a0a21fabacd834f6df",
+      "rows": 323,
+      "bytes": 649521
+    },
+    "generation_prompts.jsonl": {
+      "sha256": "96c6432ea1320b9141b692ed36e3a6a8005c7a087a27103763a83612ae4e2a5c",
+      "rows": 24,
+      "bytes": 9803
+    },
+    "notebook_embedded_slim_ppl": {
+      "sha256": "f80aa1d5b5a6bd00e11316b4ea76b887be15b398d0b96350e65c90d1ed68312d",
+      "rows": 323,
+      "bytes": 411787
+    }
+  },
+  "slices": {
+    "darija_arabic": {
+      "source_slice": "darija_fw_filtered",
+      "source_dataset": "projenix/Fineweb-Darija",
+      "source_config": "default",
+      "source_revision_sha": "d5f81032772a3bb8509284a11ea13a186323e1ed",
+      "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+      "provenance_note": "FineWeb-2 ary_Arab docs kept by a Darija lexicon/dialect filter; filter is the dataset author's, not independently validated here",
+      "validity": "human_web",
+      "sentences_available": 400,
+      "sentences_after_filter": 373,
+      "sentences_used": 368,
+      "n_texts": 46,
+      "sentences_per_text": 8,
+      "chars": 40226,
+      "bytes_utf8": 72746,
+      "words_ws": 6934
+    },
+    "arabizi_translit_derived": {
+      "source_slice": "arabizi_translit_paired",
+      "source_dataset": "authored in-repo (see provenance.json)",
+      "source_config": null,
+      "source_revision_sha": null,
+      "licence": "derived from darija_fw_filtered (ODC-By 1.0)",
+      "provenance_note": "deterministic consonantal transliteration of the exact darija_fw_filtered sentences; understates real Arabizi length (short vowels unwritten); paired lower bound",
+      "validity": "derived_transliteration_NOT_native",
+      "sentences_available": 400,
+      "sentences_after_filter": 379,
+      "sentences_used": 376,
+      "n_texts": 47,
+      "sentences_per_text": 8,
+      "chars": 43632,
+      "bytes_utf8": 44424,
+      "words_ws": 7003
+    },
+    "arabizi_authored_exploratory": {
+      "source_slice": "arabizi_authored",
+      "source_dataset": "authored in-repo (see provenance.json)",
+      "source_config": null,
+      "source_revision_sha": null,
+      "licence": "authored for this audit (CC0 intent)",
+      "provenance_note": "AI-authored frames, slot-filled; NOT native-validated; exploratory only",
+      "validity": "ai_authored_exploratory_NOT_decision",
+      "sentences_available": 200,
+      "sentences_after_filter": 200,
+      "sentences_used": 200,
+      "n_texts": 40,
+      "sentences_per_text": 5,
+      "chars": 13253,
+      "bytes_utf8": 13253,
+      "words_ws": 2283
+    },
+    "code_switch_fr": {
+      "source_slice": "codeswitch_web",
+      "source_dataset": "projenix/Fineweb-Darija",
+      "source_config": "default",
+      "source_revision_sha": null,
+      "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+      "provenance_note": "sentences with >=4 Arabic-script words and >=2 Latin words mined from Darija-filtered web docs; Latin spans may include names/loanwords, not only FR code-switch",
+      "validity": "human_web_mined",
+      "sentences_available": 376,
+      "sentences_after_filter": 368,
+      "sentences_used": 368,
+      "n_texts": 46,
+      "sentences_per_text": 8,
+      "chars": 41519,
+      "bytes_utf8": 68159,
+      "words_ws": 7273
+    },
+    "msa_control": {
+      "source_slice": "msa_fw",
+      "source_dataset": "HuggingFaceFW/fineweb-2",
+      "source_config": "arb_Arab",
+      "source_revision_sha": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+      "provenance_note": "MSA control, web domain",
+      "validity": "human_web_control",
+      "sentences_available": 400,
+      "sentences_after_filter": 386,
+      "sentences_used": 384,
+      "n_texts": 48,
+      "sentences_per_text": 8,
+      "chars": 49926,
+      "bytes_utf8": 90552,
+      "words_ws": 8290
+    },
+    "fr_control": {
+      "source_slice": "fr_fw",
+      "source_dataset": "HuggingFaceFW/fineweb-2",
+      "source_config": "fra_Latn",
+      "source_revision_sha": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+      "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+      "provenance_note": "French control, web domain",
+      "validity": "human_web_control",
+      "sentences_available": 400,
+      "sentences_after_filter": 384,
+      "sentences_used": 384,
+      "n_texts": 48,
+      "sentences_per_text": 8,
+      "chars": 42601,
+      "bytes_utf8": 44164,
+      "words_ws": 6924
+    },
+    "en_control": {
+      "source_slice": "en_fw",
+      "source_dataset": "HuggingFaceFW/fineweb",
+      "source_config": "sample-10BT",
+      "source_revision_sha": "9bb295ddab0e05d785b879661af7260fed5140fc",
+      "licence": "ODC-By 1.0 (+ Common Crawl terms)",
+      "provenance_note": "English control, web domain",
+      "validity": "human_web_control",
+      "sentences_available": 400,
+      "sentences_after_filter": 384,
+      "sentences_used": 384,
+      "n_texts": 48,
+      "sentences_per_text": 8,
+      "chars": 41508,
+      "bytes_utf8": 41720,
+      "words_ws": 6877
+    }
+  },
+  "generation_prompt_counts": {
+    "register_fidelity_arabizi": 6,
+    "register_fidelity_fr_darija": 6,
+    "code_switch": 4,
+    "arabizi_generation": 4,
+    "msa_fallback_probe": 4
+  },
+  "contamination_vs_eval_seed": {
+    "checked_against": "eval/items/seed_v0.jsonl prompt+reference fields (170 draft items)",
+    "method": "exact full-text match + normalised word 8-gram overlap, per PPL text",
+    "ppl_texts_with_exact_match": 0,
+    "ppl_texts_with_8gram_overlap": 0,
+    "generation_prompts": "drawn FROM seed_v0 by construction (ids recorded); they are draft, not frozen eval",
+    "training_rule": "every sentence_sha256 in ppl_text.jsonl is eval-only: exclude from any CPT/SFT pool by hash before training (docs/probe-plan.md contamination rule)"
+  },
+  "decision_grade": false,
+  "decision_grade_blockers": [
+    "arabizi: no licence-clean native held-out Arabizi corpus exists in-repo (fertility-audit.md); translit-derived + AI-authored slices are provisional/exploratory only",
+    "generation prompts are DRAFT-NEEDS-NATIVE-REVIEW seed items; eval v1 not frozen (eval-v0.md)",
+    "darija_arabic/code_switch slices are web text with unvalidated filters (residual MSA / Latin-name spans), not native-validated held-out"
+  ]
+}

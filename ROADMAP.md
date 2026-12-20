@@ -8,10 +8,12 @@ Landscape, strategy, eval plan, licence table, scaffold. ChatGPT critique loop o
 
 ## Phase 1 — Eval harness + baselines (no training) — IN PROGRESS 19 Dec 2026
 Done: eval v0 spec + 170 draft seed items (ALL need native review — not evidence yet), annotation protocol, tokenizer fertility audit (docs/fertility-audit.md), data audit v0 (docs/data-audit-v0.md), data program (docs/data-program.md), Kaggle probe notebook ready (notebooks/kaggle_probe.ipynb, ~6–9h for 9 bases).
+Update 19 Dec 2026: native panel hired; phase gates and licence decisions D1–D5 accepted by owner (docs/decisions.md). Panel review has not yet frozen the eval, and no baseline table is published yet — the gate below is **not** met.
 Remaining: native panel review → freeze eval; run probe on Kaggle; frontier baselines.
 **Gate:** baseline table published in repo; eval set frozen with contamination controls.
 
-## Phase 2 — Data v1
+## Phase 2 — Data v1 — IN PROGRESS 19 Dec 2026
+Started 19 Dec 2026 in parallel with Phase 1 completion: licence decisions D1–D5 accepted (PADIC eval/dev-only; Wikipedia labelled share-alike slice from Wikimedia dump; DODa treated as NC pending written clarification, clarification email drafted not sent; fw-darija excluded; projenix selection reproduced ourselves from FineWeb-2 — docs/decisions.md, data/README.md). No training corpus built or frozen yet; filter precision against native labels still unmeasured (hand-labelled sample gates training-data selection).
 Licence-clean corpus assembly, native-grounded synthetic generation, MSA-leakage filtering, Arabizi/code-switch construction, provenance tags, dedup.
 Lawful collection only per docs/data-program.md §4 — no social scraping; Arabizi hunt + mixed-bucket sentence extraction are the priority native-yield tasks. Tier = 100M-token program (data-program.md §3 Tier B) unless owner directs otherwise.
 **Gate:** data card per data-program.md §8.3 (licence ledger, hashes, decontamination report); native spot-check authenticity ≥85% per synthetic stratum (§6.3).

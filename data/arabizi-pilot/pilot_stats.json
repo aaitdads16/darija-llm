@@ -1,0 +1,36 @@
+{
+ "run_date": "2026-12-19",
+ "seed": 20261219,
+ "label": "PILOT ONLY -- pilot_unvalidated, not training data",
+ "candidates_darija_arabic_candidate_pool": 35852,
+ "pilot_sentences": 500,
+ "pilot_domains": 186,
+ "per_domain_cap": 25,
+ "arabic_words": 6428,
+ "latin_passthrough_words": 41,
+ "lexicon_override_words": 2034,
+ "lexicon_override_share": 0.3164,
+ "ambiguous_letter_decisions": 10211,
+ "ambiguous_decisions_per_word": 1.589,
+ "epenthetic_vowel_insertions": 591,
+ "epenthetic_per_word": 0.092,
+ "unknown_chars": 0,
+ "shadda_doublings": 0,
+ "char_length_ratio_arabizi_over_arabic": {
+  "mean": 1.072,
+  "median": 1.072
+ },
+ "digit_letter_word_share": {
+  "mean": 0.302,
+  "median": 0.3
+ },
+ "roundtrip_rule_only_words": 4394,
+ "roundtrip_exact_rate": 0.569,
+ "roundtrip_consonant_skeleton_rate": 0.8876,
+ "interpretation": [
+  "exact round-trip is expected LOW: short vowels/epenthesis are written in Arabizi, unwritten in Arabic script",
+  "consonant-skeleton round-trip is the meaningful fidelity metric",
+  "ambiguity rate = share of decisions where attested Arabizi spelling varies; canonical pilot spelling destroys that variance",
+  "NO native-speaker validation yet: quality = unmeasured until the >=85% spot-check gate (docs/arabizi-construction.md)"
+ ]
+}

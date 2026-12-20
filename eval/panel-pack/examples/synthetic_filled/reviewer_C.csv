@@ -1,0 +1,11 @@
+﻿item_id,task,prompt,expected_reference,verdict,corrected_text,region_tag,register_tag,notes
+SYN-02,regional,[synthetic example prompt 2],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-04,code_switch,[synthetic example prompt 4],[synthetic example reference],correct,[synthetic correction],general,casual_chat,synthetic example - not a real judgement
+SYN-06,regional,[synthetic example prompt 6],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-08,code_switch,[synthetic example prompt 8],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-10,regional,[synthetic example prompt 10],[synthetic example reference],correct,[synthetic correction],general,casual_chat,synthetic example - not a real judgement
+SYN-12,code_switch,[synthetic example prompt 12],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-14,regional,[synthetic example prompt 14],[synthetic example reference],reject,,general,casual_chat,synthetic example - not a real judgement
+SYN-16,code_switch,[synthetic example prompt 16],[synthetic example reference],correct,[synthetic correction],general,casual_chat,synthetic example - not a real judgement
+SYN-18,regional,[synthetic example prompt 18],[synthetic example reference],reject,,general,casual_chat,synthetic example - not a real judgement
+SYN-20,code_switch,[synthetic example prompt 20],[synthetic example reference],,,general,casual_chat,synthetic example - not a real judgement

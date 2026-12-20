@@ -1,0 +1,10 @@
+﻿item_id,task,prompt,expected_reference,verdict,corrected_text,region_tag,register_tag,notes
+SYN-03,sentiment,[synthetic example prompt 3],[synthetic example reference],correct,[synthetic correction],general,casual_chat,synthetic example - not a real judgement
+SYN-05,register_fidelity_arabizi,[synthetic example prompt 5],[synthetic example reference],reject,,general,casual_chat,synthetic example - not a real judgement
+SYN-06,regional,[synthetic example prompt 6],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-09,register_fidelity_arabizi,[synthetic example prompt 9],[synthetic example reference],correct,[synthetic correction],general,casual_chat,synthetic example - not a real judgement
+SYN-11,sentiment,[synthetic example prompt 11],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-12,code_switch,[synthetic example prompt 12],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-15,sentiment,[synthetic example prompt 15],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-17,register_fidelity_arabizi,[synthetic example prompt 17],[synthetic example reference],accept,,general,casual_chat,synthetic example - not a real judgement
+SYN-18,regional,[synthetic example prompt 18],[synthetic example reference],reject,,general,casual_chat,synthetic example - not a real judgement

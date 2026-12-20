@@ -1,0 +1,63 @@
+{
+ "tier": "A native seed v0",
+ "built": "2026-12-19",
+ "source": {
+  "dataset_id": "HuggingFaceFW/fineweb-2",
+  "config": "ary_Arab",
+  "split": "train",
+  "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+  "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/ary_Arab/train/000_00000.parquet",
+  "licence": "ODC-By-1.0",
+  "input_parquet": "data/raw/tier-a/fineweb2_ary_Arab_train.parquet",
+  "input_parquet_bytes": 2868739922,
+  "input_parquet_sha256": "9e647332bfd2d2e747e059b5e08f249a57ddbfe109eb7d936dd4f23c183c2a34",
+  "file_rows": 2365405,
+  "file_row_groups": 2366
+ },
+ "sampling": {
+  "mode": "local_parquet",
+  "stride": 1,
+  "offset": 0,
+  "row_groups_processed": 2366,
+  "docs_processed": 2365405
+ },
+ "pipeline": [
+  "lexicon_filter_v0 (audit thresholds unchanged)",
+  "clf_tfidf_logreg_v0 p>=0.65",
+  "dedup exact+minhash_lsh_v0 (Jaccard>=0.8)",
+  "pii_scrub_v0",
+  "decontam ngram8 vs eval seed_v0 only"
+ ],
+ "pool": "quarantine (native precision unmeasured; see docs/tier-a-seed.md)",
+ "core": {
+  "docs": 42163,
+  "words_ws": 32056960,
+  "tokens_est_range": [
+   40840567,
+   73955406
+  ]
+ },
+ "outputs": [
+  {
+   "path": "data/raw/tier-a/tier_a_core.jsonl.gz",
+   "bytes": 102408015,
+   "sha256": "2823be5cf8d5c251c1b915ff93469775d0ab60e096e3c9524b9bfaeaf1d2c472"
+  },
+  {
+   "path": "data/raw/tier-a/tier_a_extension.jsonl.gz",
+   "bytes": 27922670,
+   "sha256": "45733e31c11b233edf1e1b2f5eb77bed22885180d157de68c77ed65b5b1ae7cb"
+  },
+  {
+   "path": "data/tier-a/provenance.jsonl.gz",
+   "bytes": 6223511,
+   "sha256": "f1d09f1648d29655a652fd4f2aca1d5756a0cf35670caae0377ce8d2fea75f57"
+  }
+ ],
+ "stats_file": "data/tier-a/stats.json",
+ "classifier_metrics_file": "data/tier-a/classifier_metrics.json",
+ "provenance_schema": "data/provenance.schema.json (v0)",
+ "no_chatgpt_claude_outputs": true,
+ "no_nc_gated_social_scraping": true,
+ "postprocess": "src/tier_a/postprocess_v0.py: wikipedia licence retag, token-based region proxy, capped variants, provenance gzipped"
+}

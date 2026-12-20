@@ -1,0 +1,366 @@
+{
+ "build": {
+  "date": "2026-12-19",
+  "seed": 20261219,
+  "stride": 1,
+  "offset": 0,
+  "row_groups_processed": 2366,
+  "row_groups_total": 2366,
+  "sampling_fraction": 1.0,
+  "docs_processed": 2365405,
+  "words_processed": 755586873,
+  "classifier_threshold": 0.65,
+  "scan_seconds": 2052
+ },
+ "lexicon_classes": {
+  "darija": {
+   "docs": 45401,
+   "doc_share": 0.01919,
+   "words": 32571519,
+   "word_share": 0.04311
+  },
+  "msa": {
+   "docs": 1974391,
+   "doc_share": 0.83469,
+   "words": 556914656,
+   "word_share": 0.73706
+  },
+  "mixed": {
+   "docs": 13030,
+   "doc_share": 0.00551,
+   "words": 3223902,
+   "word_share": 0.00427
+  },
+  "low_signal": {
+   "docs": 332580,
+   "doc_share": 0.1406,
+   "words": 162876607,
+   "word_share": 0.21556
+  },
+  "short": {
+   "docs": 3,
+   "doc_share": 0.0,
+   "words": 189,
+   "word_share": 0.0
+  }
+ },
+ "classifier_stage": {
+  "core_lexicon_darija_and_clf_pos": 42231,
+  "lexicon_only_clf_neg": 3170,
+  "rescue_mixed_lowsignal_clf_pos": 10769,
+  "msa_sample_scored": 39641,
+  "msa_sample_clf_pos": 66,
+  "msa_sample_clf_pos_rate": 0.00166,
+  "note": "msa sample = every 50th lexicon-msa doc; clf_pos there is a silver false-positive proxy, not native judgement"
+ },
+ "dedup": {
+  "input_docs": 42231,
+  "exact_duplicates_dropped": 0,
+  "minhash_candidate_pairs": 34852,
+  "near_dup_pairs_verified_jaccard_ge_0.8": 72,
+  "near_duplicates_dropped": 68,
+  "multi_doc_clusters": 65,
+  "output_docs": 42163,
+  "dedup_rate": 0.00161
+ },
+ "decontamination": {
+  "method": "word 8-gram overlap + canary vs eval/items/seed_v0.jsonl only",
+  "eval_ngrams": 1952,
+  "docs_dropped": 0,
+  "external_eval_sets_checked": false
+ },
+ "pii_scrub_v0": {
+  "docs_modified": 251,
+  "emails_redacted": 210,
+  "phones_redacted": 230
+ },
+ "core": {
+  "docs": 42163,
+  "words_ws": 32056960,
+  "tokens_est_range": [
+   40840567,
+   73955406
+  ],
+  "tokens_method": "words (whitespace) x [1.274, 2.307] tok/word (docs/landscape.md fertility range; estimate only)",
+  "doc_words": {
+   "mean": 760.3,
+   "median": 177,
+   "p90": 961,
+   "p99": 11852,
+   "max": 21099
+  },
+  "domains": {
+   "unique": 2675,
+   "top15": [
+    {
+     "domain": "goud.ma",
+     "docs": 9493,
+     "doc_share": 0.2252
+    },
+    {
+     "domain": "9esa.com",
+     "docs": 3025,
+     "doc_share": 0.0717
+    },
+    {
+     "domain": "ary.wikipedia.org",
+     "docs": 2915,
+     "doc_share": 0.0691
+    },
+    {
+     "domain": "anaqamaghribia.com",
+     "docs": 2746,
+     "doc_share": 0.0651
+    },
+    {
+     "domain": "kifache.com",
+     "docs": 2370,
+     "doc_share": 0.0562
+    },
+    {
+     "domain": "riada.kifache.com",
+     "docs": 1337,
+     "doc_share": 0.0317
+    },
+    {
+     "domain": "anazwina.net",
+     "docs": 722,
+     "doc_share": 0.0171
+    },
+    {
+     "domain": "ary.m.wikipedia.org",
+     "docs": 692,
+     "doc_share": 0.0164
+    },
+    {
+     "domain": "ajitchouf-video.com",
+     "docs": 673,
+     "doc_share": 0.016
+    },
+    {
+     "domain": "machahir.kifache.com",
+     "docs": 581,
+     "doc_share": 0.0138
+    },
+    {
+     "domain": "yalalla.com",
+     "docs": 519,
+     "doc_share": 0.0123
+    },
+    {
+     "domain": "static.kifache.com",
+     "docs": 448,
+     "doc_share": 0.0106
+    },
+    {
+     "domain": "molatdar.co",
+     "docs": 386,
+     "doc_share": 0.0092
+    },
+    {
+     "domain": "neooz.ma",
+     "docs": 331,
+     "doc_share": 0.0079
+    },
+    {
+     "domain": "ar.lesiteinfo.com",
+     "docs": 284,
+     "doc_share": 0.0067
+    }
+   ],
+   "top2_share": 0.2969,
+   "top10_share": 0.5824,
+   "ma_tld_doc_share": 0.3034,
+   "top_by_words": [
+    {
+     "domain": "9esa.com",
+     "words": 18831245,
+     "word_share": 0.5874
+    },
+    {
+     "domain": "9isas7star.com",
+     "words": 1921563,
+     "word_share": 0.0599
+    },
+    {
+     "domain": "9isas.modareb.info",
+     "words": 1817040,
+     "word_share": 0.0567
+    },
+    {
+     "domain": "goud.ma",
+     "words": 1678662,
+     "word_share": 0.0524
+    },
+    {
+     "domain": "ary.wikipedia.org",
+     "words": 727369,
+     "word_share": 0.0227
+    },
+    {
+     "domain": "kifache.com",
+     "words": 466918,
+     "word_share": 0.0146
+    },
+    {
+     "domain": "anaqamaghribia.com",
+     "words": 382429,
+     "word_share": 0.0119
+    },
+    {
+     "domain": "riada.kifache.com",
+     "words": 230806,
+     "word_share": 0.0072
+    },
+    {
+     "domain": "anazwina.net",
+     "words": 222687,
+     "word_share": 0.0069
+    },
+    {
+     "domain": "ary.m.wikipedia.org",
+     "words": 198555,
+     "word_share": 0.0062
+    }
+   ],
+   "wikipedia_docs": 3609,
+   "wikipedia_words": 926739
+  },
+  "dump_years_docs": {
+   "2013": 31,
+   "2014": 133,
+   "2015": 85,
+   "2016": 2233,
+   "2017": 6686,
+   "2018": 4057,
+   "2019": 3826,
+   "2020": 4941,
+   "2021": 6171,
+   "2022": 5702,
+   "2023": 6663,
+   "2024": 1635
+  },
+  "script": {
+   "mean_arabic_token_share": 0.9766,
+   "docs_latin_share_ge_5pct": 5086,
+   "fr_codeswitch_docs": 692,
+   "fr_codeswitch_share": 0.0164,
+   "en_codeswitch_docs": 1110,
+   "arabizi_present_docs": 419
+  },
+  "register_density_bands_darija_per100": {
+   "12+": 5088,
+   "2-3": 2673,
+   "3-5": 8688,
+   "5-8": 13948,
+   "8-12": 11766
+  },
+  "glotlid_language_score": {
+   "median": 0.995,
+   "p10": 0.848
+  },
+  "region_proxy_city_mentions": {
+   "note": "token-based name mentions in text; NOT author region (unknown for web data). v0 substring counts were inflated (e.g. سلا inside سلام) and replaced",
+   "docs_mentioning": {
+    "rabat_sale": 3388,
+    "oujda_oriental": 1113,
+    "tangier_tetouan_shamali": 1930,
+    "fes_meknes": 1586,
+    "other_named": 3600,
+    "marrakech": 1816,
+    "agadir_souss": 1141,
+    "casablanca": 3960,
+    "sahara_hassaniya_zone": 891
+   },
+   "words_in_mentioning_docs": {
+    "rabat_sale": 3103142,
+    "oujda_oriental": 2584771,
+    "tangier_tetouan_shamali": 2267819,
+    "fes_meknes": 2643027,
+    "other_named": 6227789,
+    "marrakech": 2758786,
+    "agadir_souss": 1175514,
+    "casablanca": 3605949,
+    "sahara_hassaniya_zone": 2349863
+   },
+   "docs_mentioning_any": 13765
+  },
+  "capped_variants": {
+   "note": "views of the same core under concentration caps; doc cap truncates word count only (text unchanged on disk). Balanced view = domain cap 500k words + doc cap 2000 words + Wikipedia excluded (D2 pending)",
+   "raw": {
+    "docs": 42163,
+    "words_ws": 32056960,
+    "tokens_est_range": [
+     40840567,
+     73955406
+    ]
+   },
+   "exclude_wikipedia": {
+    "docs": 38554,
+    "words_ws": 31130221,
+    "tokens_est_range": [
+     39659901,
+     71817419
+    ]
+   },
+   "doc_cap_2000w": {
+    "docs": 42163,
+    "words_ws": 15637533,
+    "tokens_est_range": [
+     19922217,
+     36075788
+    ]
+   },
+   "domain_cap_1m_words": {
+    "docs": 34237,
+    "words_ws": 11808285,
+    "tokens_est_range": [
+     15043755,
+     27241713
+    ]
+   },
+   "balanced_domain500k_doc2000_nowiki": {
+    "docs": 27870,
+    "words_ws": 8576325,
+    "tokens_est_range": [
+     10926238,
+     19785581
+    ]
+   },
+   "domain250k_doc2000_nowiki": {
+    "docs": 24105,
+    "words_ws": 7263267,
+    "tokens_est_range": [
+     9253402,
+     16756356
+    ]
+   }
+  },
+  "long_docs_gt2000w": {
+   "docs": 3076,
+   "words": 22571427,
+   "word_share": 0.7041
+  }
+ },
+ "extension_not_in_core": {
+  "lexicon_only": {
+   "docs": 3170,
+   "words_ws": 492750,
+   "tokens_est_range": [
+    627763,
+    1136774
+   ],
+   "in_core": false
+  },
+  "rescue": {
+   "docs": 10769,
+   "words_ws": 8296118,
+   "tokens_est_range": [
+    10569254,
+    19139144
+   ],
+   "in_core": false
+  }
+ },
+ "extrapolation_full_file": null
+}
