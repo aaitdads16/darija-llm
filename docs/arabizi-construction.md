@@ -365,6 +365,9 @@ demands it, and the native ≥85% spot-check on this exact pilot.
    precision/recall of v0 detector; tune thresholds. *(Gates all pooling.)*
 2. Native spot-check the 500-sentence pilot (≥85% gate) → decide
    rule-pairs at scale vs learned transliterator.
+   *Pack built 20 Dec 2026, not sent: `data/spot-check/arabizi-pilot-v0/`
+   (500 items × 2 blind ratings, positive + negative controls; scorer
+   `src/spot_check/score.py`).*
 3. Mine full `arb_Latn_removed` (194k docs) with dedup-first pipeline;
    measure true unique yield vs the §1 estimate. Domain-filtered
    `fra_Latn` `.ma` mining pass as a separate measurement.

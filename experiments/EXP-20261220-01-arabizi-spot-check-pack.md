@@ -1,0 +1,11 @@
+# EXP-20261220-01 — Native spot-check pack for the Arabizi transliteration pilot
+- Date / author: 20 Dec 2026, Claude (project thread); owner Aymane
+- Hypothesis: the rule-based Arabizi pilot (`data/arabizi-pilot/pilot.jsonl`, 500 sentences, `pilot_unvalidated`) reaches the data-program §6.3 gate (native "yes" ≥ 85%, MSA-collapse ≤ 5%). This entry builds the instrument; it does **not** test the hypothesis yet.
+- Base model + exact checkpoint + licence: n/a — no model
+- Data version + provenance summary: inputs pinned by sha256 in `data/spot-check/arabizi-pilot-v0/manifest.json` (pilot.jsonl, excerpts.jsonl from commit 4dd57f7). Positive controls = the 20 Latin-script web excerpts (FineWeb-2 / projenix samples, ODC-By compilation).
+- Method/config: `src/spot_check/make_pack.py`, seed 20261219. 500 items × 2 blind raters, balanced over the 6 pairs of 4 raters (83–84 per pair); raters see Arabizi only; 20 positive controls to all raters (ceiling); 10 word-shuffled negative controls per rater from items they don't otherwise see (attention check, > 2 "yes" flags the rater). 279–281 rows per rater. Scorer `src/spot_check/score.py`: yes / borderline / no shares with item-cluster bootstrap CI, both-raters-yes with Wilson CI, MSA-tag share, error tags, strata (source, digit-letter-density and length terciles), Cohen's κ per pair, gate verdict with/without flagged raters, raters' own spellings collected as native pairs.
+- Compute: none (CPU seconds). No network, no spending, nobody contacted.
+- Eval: scorer self-test on SIMULATED ratings passes (`--self-test`); simulated numbers are not results and are not reported.
+- Result (incl. negative): pack ready to send; no ratings exist. Visible while building: some pilot outputs carry leftover Arabic marks (shadda `ّ`, Arabic comma `،`) — a transliterator artefact raters should tag `spelling`; not counted, just noted.
+- Failure examples: n/a until ratings return.
+- Decision (promote / kill / iterate) + why: iterate — Aymane sends the pack to the panel; on return run the scorer and log a follow-up entry with the verdict, which decides rule pairs at scale vs a learned transliterator (docs/arabizi-construction.md §7 item 2).

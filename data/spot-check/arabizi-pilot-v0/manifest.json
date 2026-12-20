@@ -1,0 +1,74 @@
+{
+ "pack": "arabizi-pilot-v0 native spot-check",
+ "built_by": "src/spot_check/make_pack.py",
+ "seed": 20261219,
+ "status": "NOT SENT. No ratings exist yet; nothing here is a result.",
+ "inputs": {
+  "pilot.jsonl": "9e9cb484f771ff988f5e41c1dce355ae62678fa7ef771dd816943f051ed42403",
+  "excerpts.jsonl": "1f2fe96ad2aad6edb0b7111094310801d9afe559fd8d58881ac8924e61f4bf5e"
+ },
+ "pilot_items": 500,
+ "ratings_per_pilot_item": 2,
+ "pair_counts": {
+  "A+B": 84,
+  "A+C": 84,
+  "A+D": 83,
+  "B+C": 83,
+  "B+D": 83,
+  "C+D": 83
+ },
+ "positive_controls": 20,
+ "negative_controls_per_rater": 10,
+ "per_rater": {
+  "A": {
+   "rows": 281,
+   "pilot": 251,
+   "positive_control": 20,
+   "negative_control": 10
+  },
+  "B": {
+   "rows": 280,
+   "pilot": 250,
+   "positive_control": 20,
+   "negative_control": 10
+  },
+  "C": {
+   "rows": 280,
+   "pilot": 250,
+   "positive_control": 20,
+   "negative_control": 10
+  },
+  "D": {
+   "rows": 279,
+   "pilot": 249,
+   "positive_control": 20,
+   "negative_control": 10
+  }
+ },
+ "allowed_ratings": [
+  "yes",
+  "borderline",
+  "no"
+ ],
+ "allowed_error_tags": [
+  "spelling",
+  "msa",
+  "other_dialect",
+  "word_choice",
+  "grammar_order",
+  "meaning_unclear",
+  "other"
+ ],
+ "gate": {
+  "yes_share_min": 0.85,
+  "msa_share_max": 0.05,
+  "source": "docs/data-program.md §6.3; docs/arabizi-construction.md §4.3"
+ },
+ "outputs": {
+  "reviewer_A.csv": "b9845cadff7be07273f41562be935dd520ad2b88fd4d9bbfc4c5b5a215559a12",
+  "reviewer_B.csv": "8583a1f5c6451b4d1b4581babab7a57c37ee2c9e5d9c4369c546cc8a5641e078",
+  "reviewer_C.csv": "f45ead23f10106ca3a0b4f989e827415dd96ff741777baf1764de8caea4ecc38",
+  "reviewer_D.csv": "d224fb61b0180d868155b6d5a942d832b4abec1676a0f9beb386c9ebb50b671a",
+  "key.csv": "99f9090c114ad8b35d54c0590e03987e477d3e380a6741e8675ce4f6884e74f5"
+ }
+}
