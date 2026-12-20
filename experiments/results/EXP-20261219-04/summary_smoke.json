@@ -1,0 +1,222 @@
+{
+  "cfg_hash": "8fb8af1c8387",
+  "model_id": "Qwen/Qwen3.5-4B-Base",
+  "mode": "smoke",
+  "status": "ok",
+  "decision_grade": false,
+  "eval_status": "provisional: eval v1 not frozen, generation prompts DRAFT, Arabizi PPL slices provisional (eval/probe-texts/README.md)",
+  "hub": {
+    "model_id": "Qwen/Qwen3.5-4B-Base",
+    "revision_sha": "1001bb4d826a52d1f399e183466143f4da7b741b",
+    "gated": false,
+    "card_licence": "apache-2.0",
+    "pipeline_tag": "image-text-to-text",
+    "licence_file": {
+      "name": "LICENSE",
+      "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+      "first_line": ""
+    }
+  },
+  "load": {
+    "auto_class": "AutoModelForCausalLM",
+    "load_seconds": 56.859434366226196,
+    "model_type": "qwen3_5_text",
+    "revision_sha": null,
+    "tokenizer_class": "TokenizersBackend",
+    "vocab": 248077
+  },
+  "load_in_4bit": true,
+  "compute_dtype": "float16",
+  "gpu": "Tesla T4",
+  "peak_vram_gib": 4.742259979248047,
+  "versions": {
+    "transformers": "5.5.4",
+    "bitsandbytes": "0.50.2",
+    "torch": "2.11.0+cu130",
+    "pinned_core": {
+      "transformers": "5.5.4",
+      "bitsandbytes": "0.50.2",
+      "accelerate": ">=0.34.1",
+      "datasets": ">=3.4.1,<5",
+      "huggingface_hub": ">=0.34.0"
+    },
+    "pinned_optional": {
+      "unsloth": "2026.12.3",
+      "trl": "0.23.1",
+      "peft": "0.18.1"
+    }
+  },
+  "inputs": {
+    "ppl_sha256": "ad88fef8d0d4daf2818e5aaee7f85438ffe58dbbb20c05203ea55fd337094f77",
+    "ppl_source": "/kaggle/input/datasets/aaitdads/darija-provisional-v0/ppl_text.jsonl",
+    "gen_sha256": "916730e01b00bb29503d64fa598c5c2ed5cd207f517d533eee202a6c9e8a8ada",
+    "gen_source": "/kaggle/input/datasets/aaitdads/darija-provisional-v0/items.jsonl"
+  },
+  "config": {
+    "mode": "smoke",
+    "seed": 42,
+    "load_in_4bit": true,
+    "run_public_mcq": true,
+    "max_seq": 2048,
+    "ppl_stride": 1024,
+    "use_chat_template": false,
+    "caps": {
+      "max_ppl_texts_per_slice": 4,
+      "max_gen_prompts": 6,
+      "gen_max_new_tokens": 32,
+      "mcq_per_dialect": {
+        "MAG": 20,
+        "MSA": 20,
+        "ENG": 20
+      },
+      "mcq_batch": 8,
+      "probe_all_tokenizers": true,
+      "delete_hf_cache_after_model": false
+    },
+    "pinned_core": {
+      "transformers": "5.5.4",
+      "bitsandbytes": "0.50.2",
+      "accelerate": ">=0.34.1",
+      "datasets": ">=3.4.1,<5",
+      "huggingface_hub": ">=0.34.0"
+    },
+    "pinned_optional": {
+      "unsloth": "2026.12.3",
+      "trl": "0.23.1",
+      "peft": "0.18.1"
+    }
+  },
+  "wall_seconds": 137.77896428108215,
+  "ppl_slices": {
+    "arabizi_AI_AUTHORED": {
+      "n_texts": 4,
+      "validity": null,
+      "bytes": 282,
+      "scored_tokens": 107,
+      "total_tokens": 111,
+      "bpb": 3.5364250446635346,
+      "ppl": 639.2771782212372,
+      "tokens_per_byte": 0.39361702127659576
+    },
+    "code_switch_fr_AI_AUTHORED": {
+      "n_texts": 4,
+      "validity": null,
+      "bytes": 355,
+      "scored_tokens": 83,
+      "total_tokens": 87,
+      "bpb": 2.0781795824364853,
+      "ppl": 473.95274674108555,
+      "tokens_per_byte": 0.24507042253521127
+    },
+    "code_switch_fr_web_NOT_HELDOUT": {
+      "n_texts": 4,
+      "validity": null,
+      "bytes": 1229,
+      "scored_tokens": 241,
+      "total_tokens": 245,
+      "bpb": 1.301412127789812,
+      "ppl": 99.50256745176098,
+      "tokens_per_byte": 0.19934906427990237
+    },
+    "darija_arabic_web_NOT_HELDOUT": {
+      "n_texts": 4,
+      "validity": null,
+      "bytes": 1026,
+      "scored_tokens": 183,
+      "total_tokens": 187,
+      "bpb": 1.2559542322232546,
+      "ppl": 131.74272312951254,
+      "tokens_per_byte": 0.18226120857699804
+    },
+    "fr_control_web": {
+      "n_texts": 4,
+      "validity": null,
+      "bytes": 479,
+      "scored_tokens": 104,
+      "total_tokens": 108,
+      "bpb": 1.1226348307147196,
+      "ppl": 36.016771505330034,
+      "tokens_per_byte": 0.2254697286012526
+    },
+    "msa_control_web": {
+      "n_texts": 4,
+      "validity": null,
+      "bytes": 716,
+      "scored_tokens": 104,
+      "total_tokens": 108,
+      "bpb": 0.7627083756504919,
+      "ppl": 38.07979526593934,
+      "tokens_per_byte": 0.15083798882681565
+    }
+  },
+  "generation_aggregate": {
+    "greedy": {
+      "script_match_rate": 1.0,
+      "n": 6
+    },
+    "sampled_s42": {
+      "script_match_rate": 0.8333333333333334,
+      "n": 6
+    }
+  },
+  "generation_source": "/kaggle/input/datasets/aaitdads/darija-provisional-v0/items.jsonl",
+  "mcq": {
+    "cfg_hash": "8fb8af1c8387",
+    "model_id": "Qwen/Qwen3.5-4B-Base",
+    "mode": "smoke",
+    "status": "ok",
+    "dataset": "MBZUAI/Dialectal-Arabic-MMLU",
+    "licence_card": "cc-by-4.0",
+    "load_note": "default/test",
+    "scoring": "letter logprob, raw completion, no chat template",
+    "letter_tokens": [
+      {
+        "letter": "A",
+        "token_ids": [
+          357
+        ]
+      },
+      {
+        "letter": "B",
+        "token_ids": [
+          417
+        ]
+      },
+      {
+        "letter": "C",
+        "token_ids": [
+          351
+        ]
+      },
+      {
+        "letter": "D",
+        "token_ids": [
+          414
+        ]
+      },
+      {
+        "letter": "E",
+        "token_ids": [
+          458
+        ]
+      }
+    ],
+    "by_dialect": {
+      "MAG": {
+        "n": 20,
+        "accuracy": 0.5,
+        "seconds_this_run": 7.818351745605469
+      },
+      "MSA": {
+        "n": 20,
+        "accuracy": 0.65,
+        "seconds_this_run": 5.506486654281616
+      },
+      "ENG": {
+        "n": 20,
+        "accuracy": 0.75,
+        "seconds_this_run": 6.473902225494385
+      }
+    }
+  }
+}

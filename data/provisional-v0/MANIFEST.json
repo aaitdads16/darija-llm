@@ -1,7 +1,7 @@
 {
   "name": "darija-provisional-v0",
   "status": "PROVISIONAL - pipeline validation only, NOT eval evidence",
-  "experiment": "EXP-20261219-02",
+  "experiment": "EXP-20261219-04",
   "seed": 42,
   "built_from": {
     "eval/items/seed_v0.jsonl": "c229c9e8dfc9a5f0470412b2a0b338025348a418b6fe7df97d96067238a5500c",
